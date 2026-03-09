@@ -1,0 +1,17 @@
+parameters:
+	ignoreErrors:
+		-
+			message: "#^Parameter \\#1 \\$e of static method Productsup\\\\CDE\\\\ContainerApi\\\\Exception\\\\ApiFailureException\\:\\:withPrevious\\(\\) expects Exception, Throwable given\\.$#"
+			count: 1
+			path: src/Client/ContainerApi.php
+
+		-
+			message: "#^Method Productsup\\\\CDE\\\\ContainerApi\\\\EndpointOverride\\\\StreamFrom\\:\\:transformResponseBody\\(\\) should return null but returns Generator\\.$#"
+			count: 1
+			path: src/Client/EndpointOverride/StreamFrom.php
+
+		-
+			message: "#^Unreachable statement \\- code above always terminates\\.$#"
+			count: 1
+			path: src/Client/MockContainerApi.php
+

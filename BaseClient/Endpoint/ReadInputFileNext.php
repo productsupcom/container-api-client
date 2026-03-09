@@ -1,0 +1,84 @@
+<?php
+
+namespace Productsup\CDE\ContainerApi\BaseClient\Endpoint;
+
+class ReadInputFileNext extends \Productsup\CDE\ContainerApi\BaseClient\Runtime\Client\BaseEndpoint implements \Productsup\CDE\ContainerApi\BaseClient\Runtime\Client\Endpoint
+{
+    use \Productsup\CDE\ContainerApi\BaseClient\Runtime\Client\EndpointTrait;
+    protected $type;
+    /**
+     * Will return the next item from the file, if no more: no-content response. WARNING: Type "full" is deprecated. Use "input" instead.
+     *
+     * @param string $type
+     * @param array $queryParameters {
+     *     @var bool $show-hidden Show or hide columns with double underscore in name. Hidden by default
+     *     @var int $classification-id Classification ID for CSA export-delta
+     * }
+     */
+    public function __construct(string $type, array $queryParameters = [])
+    {
+        $this->type = $type;
+        $this->queryParameters = $queryParameters;
+    }
+    public function getMethod(): string
+    {
+        return 'GET';
+    }
+    public function getUri(): string
+    {
+        return str_replace(['{type}'], [$this->type], '/input/{type}/next');
+    }
+    public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer, $streamFactory = null): array
+    {
+        return [[], null];
+    }
+    public function getExtraHeaders(): array
+    {
+        return ['Accept' => ['application/json']];
+    }
+    protected function getQueryOptionsResolver(): \Symfony\Component\OptionsResolver\OptionsResolver
+    {
+        $optionsResolver = parent::getQueryOptionsResolver();
+        $optionsResolver->setDefined(['show-hidden', 'classification-id']);
+        $optionsResolver->setRequired([]);
+        $optionsResolver->setDefaults([]);
+        $optionsResolver->addAllowedTypes('show-hidden', ['bool']);
+        $optionsResolver->addAllowedTypes('classification-id', ['int']);
+        return $optionsResolver;
+    }
+    /**
+     * {@inheritdoc}
+     *
+     * @throws \Productsup\CDE\ContainerApi\BaseClient\Exception\ReadInputFileNextBadRequestException
+     * @throws \Productsup\CDE\ContainerApi\BaseClient\Exception\ReadInputFileNextNotFoundException
+     * @throws \Productsup\CDE\ContainerApi\BaseClient\Exception\ReadInputFileNextInternalServerErrorException
+     * @throws \Productsup\CDE\ContainerApi\BaseClient\Exception\UnexpectedStatusCodeException
+     *
+     * @return \Productsup\CDE\ContainerApi\BaseClient\Model\InputTypeNextGetResponse200|null
+     */
+    protected function transformResponseBody(\Psr\Http\Message\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
+    {
+        $status = $response->getStatusCode();
+        $body = (string) $response->getBody();
+        if (is_null($contentType) === false && (200 === $status && mb_strpos($contentType, 'application/json') !== false)) {
+            return $serializer->deserialize($body, 'Productsup\CDE\ContainerApi\BaseClient\Model\InputTypeNextGetResponse200', 'json');
+        }
+        if (204 === $status) {
+            return null;
+        }
+        if (is_null($contentType) === false && (400 === $status && mb_strpos($contentType, 'application/json') !== false)) {
+            throw new \Productsup\CDE\ContainerApi\BaseClient\Exception\ReadInputFileNextBadRequestException($serializer->deserialize($body, 'Productsup\CDE\ContainerApi\BaseClient\Model\InputTypeNextGetResponse400', 'json'), $response);
+        }
+        if (is_null($contentType) === false && (404 === $status && mb_strpos($contentType, 'application/json') !== false)) {
+            throw new \Productsup\CDE\ContainerApi\BaseClient\Exception\ReadInputFileNextNotFoundException($serializer->deserialize($body, 'Productsup\CDE\ContainerApi\BaseClient\Model\InputTypeNextGetResponse404', 'json'), $response);
+        }
+        if (is_null($contentType) === false && (500 === $status && mb_strpos($contentType, 'application/json') !== false)) {
+            throw new \Productsup\CDE\ContainerApi\BaseClient\Exception\ReadInputFileNextInternalServerErrorException($serializer->deserialize($body, 'Productsup\CDE\ContainerApi\BaseClient\Model\InputTypeNextGetResponse500', 'json'), $response);
+        }
+        throw new \Productsup\CDE\ContainerApi\BaseClient\Exception\UnexpectedStatusCodeException($status, $body);
+    }
+    public function getAuthenticationScopes(): array
+    {
+        return [];
+    }
+}
