@@ -8,11 +8,10 @@ class ShowHeadersInputFile extends \Productsup\CDE\ContainerApi\BaseClient\Runti
     protected $type;
     /**
      * Show headers of input file. WARNING: Type "full" is deprecated. Use "input" instead.
-     *
      * @param string $type
-     * @param array $queryParameters {
-     *     @var bool $show-hidden Show or hide headers with double underscore in name. Hidden by default
-     * }
+     * @param array{
+     *    "show-hidden"?: bool, //Show or hide headers with double underscore in name. Hidden by default
+     * } $queryParameters
      */
     public function __construct(string $type, array $queryParameters = [])
     {
@@ -55,7 +54,7 @@ class ShowHeadersInputFile extends \Productsup\CDE\ContainerApi\BaseClient\Runti
     {
         $status = $response->getStatusCode();
         $body = (string) $response->getBody();
-        if (is_null($contentType) === false && (200 === $status && mb_strpos($contentType, 'application/json') !== false)) {
+        if (is_null($contentType) === false && (200 === $status && mb_strpos(strtolower($contentType), 'application/json') !== false)) {
             return $serializer->deserialize($body, 'Productsup\CDE\ContainerApi\BaseClient\Model\ItemsTypeHeadersGetResponse200', 'json');
         }
         throw new \Productsup\CDE\ContainerApi\BaseClient\Exception\UnexpectedStatusCodeException($status, $body);

@@ -6,11 +6,9 @@ class CsaClassificationsList extends \Productsup\CDE\ContainerApi\BaseClient\Run
 {
     use \Productsup\CDE\ContainerApi\BaseClient\Runtime\Client\EndpointTrait;
     /**
-     *
-     *
-     * @param array $queryParameters {
-     *     @var string $classification-path Name of CSA (classification) column
-     * }
+     * @param array{
+     *    "classification-path"?: string, //Name of CSA (classification) column
+     * } $queryParameters
      */
     public function __construct(array $queryParameters = [])
     {
@@ -52,7 +50,7 @@ class CsaClassificationsList extends \Productsup\CDE\ContainerApi\BaseClient\Run
     {
         $status = $response->getStatusCode();
         $body = (string) $response->getBody();
-        if (is_null($contentType) === false && (200 === $status && mb_strpos($contentType, 'application/json') !== false)) {
+        if (is_null($contentType) === false && (200 === $status && mb_strpos(strtolower($contentType), 'application/json') !== false)) {
             return $serializer->deserialize($body, 'Productsup\CDE\ContainerApi\BaseClient\Model\CsaClassificationsGetResponse200', 'json');
         }
         throw new \Productsup\CDE\ContainerApi\BaseClient\Exception\UnexpectedStatusCodeException($status, $body);

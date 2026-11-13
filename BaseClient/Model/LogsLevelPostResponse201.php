@@ -13,14 +13,10 @@ class LogsLevelPostResponse201 extends \ArrayObject
         return array_key_exists($property, $this->initialized);
     }
     /**
-     *
-     *
      * @var string|null
      */
     protected $message;
     /**
-     *
-     *
      * @return string|null
      */
     public function getMessage(): ?string
@@ -28,8 +24,6 @@ class LogsLevelPostResponse201 extends \ArrayObject
         return $this->message;
     }
     /**
-     *
-     *
      * @param string|null $message
      *
      * @return self

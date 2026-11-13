@@ -8,13 +8,12 @@ class ReadInputFileNextBatch extends \Productsup\CDE\ContainerApi\BaseClient\Run
     protected $type;
     /**
      * Will return the next batch of items from the file, if no more: empty response. WARNING: Type "full" is deprecated. Use "input" instead.
-     *
      * @param string $type
-     * @param array $queryParameters {
-     *     @var int $size Size of the batch (should be 0 < size < 1000), default 1
-     *     @var bool $show-hidden Show or hide columns with double underscore in name. Hidden by default
-     *     @var int $classification-id Classification ID for CSA export-delta
-     * }
+     * @param array{
+     *    "size"?: int, //Size of the batch (should be 0 < size < 1000), default 1
+     *    "show-hidden"?: bool, //Show or hide columns with double underscore in name. Hidden by default
+     *    "classification-id"?: int, //Classification ID for CSA export-delta
+     * } $queryParameters
      */
     public function __construct(string $type, array $queryParameters = [])
     {
@@ -62,16 +61,16 @@ class ReadInputFileNextBatch extends \Productsup\CDE\ContainerApi\BaseClient\Run
     {
         $status = $response->getStatusCode();
         $body = (string) $response->getBody();
-        if (is_null($contentType) === false && (200 === $status && mb_strpos($contentType, 'application/json') !== false)) {
+        if (is_null($contentType) === false && (200 === $status && mb_strpos(strtolower($contentType), 'application/json') !== false)) {
             return $serializer->deserialize($body, 'Productsup\CDE\ContainerApi\BaseClient\Model\InputTypeNextBatchGetResponse200', 'json');
         }
-        if (is_null($contentType) === false && (400 === $status && mb_strpos($contentType, 'application/json') !== false)) {
+        if (is_null($contentType) === false && (400 === $status && mb_strpos(strtolower($contentType), 'application/json') !== false)) {
             throw new \Productsup\CDE\ContainerApi\BaseClient\Exception\ReadInputFileNextBatchBadRequestException($serializer->deserialize($body, 'Productsup\CDE\ContainerApi\BaseClient\Model\InputTypeNextBatchGetResponse400', 'json'), $response);
         }
-        if (is_null($contentType) === false && (404 === $status && mb_strpos($contentType, 'application/json') !== false)) {
+        if (is_null($contentType) === false && (404 === $status && mb_strpos(strtolower($contentType), 'application/json') !== false)) {
             throw new \Productsup\CDE\ContainerApi\BaseClient\Exception\ReadInputFileNextBatchNotFoundException($serializer->deserialize($body, 'Productsup\CDE\ContainerApi\BaseClient\Model\InputTypeNextBatchGetResponse404', 'json'), $response);
         }
-        if (is_null($contentType) === false && (500 === $status && mb_strpos($contentType, 'application/json') !== false)) {
+        if (is_null($contentType) === false && (500 === $status && mb_strpos(strtolower($contentType), 'application/json') !== false)) {
             throw new \Productsup\CDE\ContainerApi\BaseClient\Exception\ReadInputFileNextBatchInternalServerErrorException($serializer->deserialize($body, 'Productsup\CDE\ContainerApi\BaseClient\Model\InputTypeNextBatchGetResponse500', 'json'), $response);
         }
         throw new \Productsup\CDE\ContainerApi\BaseClient\Exception\UnexpectedStatusCodeException($status, $body);

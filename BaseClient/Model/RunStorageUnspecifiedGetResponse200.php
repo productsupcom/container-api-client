@@ -13,20 +13,14 @@ class RunStorageUnspecifiedGetResponse200 extends \ArrayObject
         return array_key_exists($property, $this->initialized);
     }
     /**
-     *
-     *
      * @var string|null
      */
     protected $message;
     /**
-     *
-     *
      * @var list<RunStorageUnspecifiedGetResponse200DataItem>|null
      */
     protected $data;
     /**
-     *
-     *
      * @return string|null
      */
     public function getMessage(): ?string
@@ -34,8 +28,6 @@ class RunStorageUnspecifiedGetResponse200 extends \ArrayObject
         return $this->message;
     }
     /**
-     *
-     *
      * @param string|null $message
      *
      * @return self
@@ -47,8 +39,6 @@ class RunStorageUnspecifiedGetResponse200 extends \ArrayObject
         return $this;
     }
     /**
-     *
-     *
      * @return list<RunStorageUnspecifiedGetResponse200DataItem>|null
      */
     public function getData(): ?array
@@ -56,8 +46,6 @@ class RunStorageUnspecifiedGetResponse200 extends \ArrayObject
         return $this->data;
     }
     /**
-     *
-     *
      * @param list<RunStorageUnspecifiedGetResponse200DataItem>|null $data
      *
      * @return self

@@ -15,6 +15,8 @@ use Productsup\CDE\ContainerApi\BaseClient\Model\ItemsTypeCountGetResponse200Dat
 use Productsup\CDE\ContainerApi\BaseClient\Model\ItemsTypeHeadersGetResponse200;
 use Productsup\CDE\ContainerApi\BaseClient\Model\RunStorageUnspecifiedGetResponse200;
 use Productsup\CDE\ContainerApi\BaseClient\Model\RunStorageUnspecifiedGetResponse200DataItem;
+use Productsup\CDE\ContainerApi\BaseClient\Model\UploadToTransportPostResponse202;
+use Productsup\CDE\ContainerApi\BaseClient\Model\UploadToTransportPostResponse202Data;
 use Productsup\CDE\ContainerApi\Exception\ApiFailureException;
 use Productsup\CDE\ContainerApi\Exception\FileNotFoundException;
 use Productsup\CDE\ContainerApi\Exception\InvalidMockClassificationListResponse;
@@ -457,9 +459,20 @@ class MockContainerApi implements ContainerApiInterface
         return '';
     }
 
-    public function uploadToTransport(string $pathToLocalFile, string $remoteFilePath): string
+    public function uploadToTransport(string $pathToLocalFile, string $remoteFilePath): UploadToTransportPostResponse202
     {
-        return '';
+        return (new UploadToTransportPostResponse202())
+            ->setMessage('successful operation.')
+            ->setData(
+                (new UploadToTransportPostResponse202Data())
+                    ->setKey($remoteFilePath)
+                    ->setPath($remoteFilePath)
+            );
+    }
+
+    public function listOnTransport(array $queryParameters = []): array
+    {
+        return [];
     }
 
     public function downloadObjectFromBucketToExchangeFolder(string $remoteBucketKey): string
@@ -533,5 +546,50 @@ class MockContainerApi implements ContainerApiInterface
 
     public function saveEventLogRawPayload(string $jsonPayload): void
     {
+    }
+
+    public function readInputStreamItems(): StreamInterface
+    {
+        return Utils::streamFor('');
+    }
+
+    public function writeCreateItemsToOutputStream(StreamInterface $payload): void
+    {
+    }
+
+    public function writeUpdateItemsToOutputStream(StreamInterface $payload): void
+    {
+    }
+
+    public function writeReplaceItemsToOutputStream(StreamInterface $payload): void
+    {
+    }
+
+    public function writeDeleteItemsToOutputStream(StreamInterface $payload): void
+    {
+    }
+
+    public function deleteAllFromOutputStream(): void
+    {
+    }
+
+    public function readInputStreamOffsets(): string
+    {
+        return '';
+    }
+
+    public function commitInputStreamOffsets(string $jsonPayload): void
+    {
+    }
+
+    /**
+     * @return array{input_stream_id?: string, output_stream_id?: string}
+     */
+    public function readStreamContext(): array
+    {
+        return [
+            'input_stream_id'  => '',
+            'output_stream_id' => '',
+        ];
     }
 }

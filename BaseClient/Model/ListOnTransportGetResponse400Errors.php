@@ -13,14 +13,10 @@ class ListOnTransportGetResponse400Errors extends \ArrayObject
         return array_key_exists($property, $this->initialized);
     }
     /**
-     *
-     *
      * @var string|null
      */
     protected $siteChannelId;
     /**
-     *
-     *
      * @return string|null
      */
     public function getSiteChannelId(): ?string
@@ -28,8 +24,6 @@ class ListOnTransportGetResponse400Errors extends \ArrayObject
         return $this->siteChannelId;
     }
     /**
-     *
-     *
      * @param string|null $siteChannelId
      *
      * @return self

@@ -211,6 +211,18 @@ class ReadItemTest extends TestCase
         $this->api->nextFromFile('file')->getData();
     }
 
+    public function testNextFromFileWithBadRequestThrowsApiFailure(): void
+    {
+        self::expectException(ApiFailureException::class);
+        self::expectExceptionCode(400);
+
+        $this->handler->append(
+            new Response(400, $this->json(), '{"message":"Bad request."}'),
+        );
+
+        $this->api->nextFromFile('input');
+    }
+
     private function json(): array
     {
         return ['Content-Type' => 'application/json'];

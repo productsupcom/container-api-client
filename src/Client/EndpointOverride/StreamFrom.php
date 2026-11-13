@@ -13,16 +13,16 @@ use Symfony\Component\Serializer\SerializerInterface;
 
 class StreamFrom extends StreamFromInput
 {
-    public function getBody(SerializerInterface $serializer, $streamFactory = null): array
+    public function getExtraHeaders(): array
     {
-        return [['stream' => true, 'headers' => ['Accept' => 'application/x-msgpack']], null];
+        return ['Accept' => ['application/x-msgpack']];
     }
 
     protected function transformResponseBody(ResponseInterface $response, SerializerInterface $serializer, ?string $contentType = null)
     {
         $status = $response->getStatusCode();
 
-        if (200 === $status && \str_contains($contentType, 'application/x-msgpack') !== false) {
+        if (200 === $status && $this->isMessagePack($contentType)) {
             $stream = $response->getBody();
 
             if ($stream->getSize() === 0) {
@@ -38,5 +38,10 @@ class StreamFrom extends StreamFromInput
         }
 
         throw new UnexpectedStatusCodeException($status, $body);
+    }
+
+    private function isMessagePack(?string $contentType): bool
+    {
+        return $contentType !== null && \str_contains($contentType, 'application/x-msgpack');
     }
 }

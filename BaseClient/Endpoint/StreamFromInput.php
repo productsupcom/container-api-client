@@ -7,14 +7,13 @@ class StreamFromInput extends \Productsup\CDE\ContainerApi\BaseClient\Runtime\Cl
     use \Productsup\CDE\ContainerApi\BaseClient\Runtime\Client\EndpointTrait;
     protected $type;
     /**
-     * Will stream items from the input, if no more: empty response. WARNING: Type "full" is deprecated. Use "input" instead.
-     *
+     * Deprecated for file input: use GET /input/{type}/stream, which streams every item in one response. Data-store input keeps this route until its item stream exists. Will stream items from the input, if no more: empty response. WARNING: Type "full" is deprecated. Use "input" instead.
      * @param string $type
-     * @param array $queryParameters {
-     *     @var int $size Size of the batch (should be 0 < size < 1000), default 1
-     *     @var bool $show-hidden Show or hide columns with double underscore in name. Hidden by default
-     *     @var int $classification-id Classification ID for CSA export-delta
-     * }
+     * @param array{
+     *    "size"?: int, //Size of the batch, from 1 to 1000; 1000 by default.
+     *    "show-hidden"?: bool, //Show (1) or hide (0) the system columns, whose names start with three underscores (___) in input files and contain them in data stores; hidden by default.
+     *    "classification-id"?: int, //Classification ID for CSA export-delta
+     * } $queryParameters
      */
     public function __construct(string $type, array $queryParameters = [])
     {

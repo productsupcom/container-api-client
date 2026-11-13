@@ -13,14 +13,10 @@ class AsyncFeedbackConfigPostResponse400Errors extends \ArrayObject
         return array_key_exists($property, $this->initialized);
     }
     /**
-     *
-     *
      * @var string|null
      */
     protected $connectorConfig;
     /**
-     *
-     *
      * @return string|null
      */
     public function getConnectorConfig(): ?string
@@ -28,8 +24,6 @@ class AsyncFeedbackConfigPostResponse400Errors extends \ArrayObject
         return $this->connectorConfig;
     }
     /**
-     *
-     *
      * @param string|null $connectorConfig
      *
      * @return self

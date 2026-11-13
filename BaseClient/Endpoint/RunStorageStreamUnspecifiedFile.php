@@ -7,8 +7,6 @@ class RunStorageStreamUnspecifiedFile extends \Productsup\CDE\ContainerApi\BaseC
     use \Productsup\CDE\ContainerApi\BaseClient\Runtime\Client\EndpointTrait;
     protected $filename;
     /**
-     *
-     *
      * @param string $filename
      */
     public function __construct(string $filename)

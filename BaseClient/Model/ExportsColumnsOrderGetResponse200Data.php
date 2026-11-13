@@ -13,14 +13,10 @@ class ExportsColumnsOrderGetResponse200Data extends \ArrayObject
         return array_key_exists($property, $this->initialized);
     }
     /**
-     *
-     *
      * @var list<string>|null
      */
     protected $order;
     /**
-     *
-     *
      * @return list<string>|null
      */
     public function getOrder(): ?array
@@ -28,8 +24,6 @@ class ExportsColumnsOrderGetResponse200Data extends \ArrayObject
         return $this->order;
     }
     /**
-     *
-     *
      * @param list<string>|null $order
      *
      * @return self

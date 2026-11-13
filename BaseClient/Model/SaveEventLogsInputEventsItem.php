@@ -13,20 +13,14 @@ class SaveEventLogsInputEventsItem extends \ArrayObject
         return array_key_exists($property, $this->initialized);
     }
     /**
-     *
-     *
      * @var int|null
      */
     protected $id;
     /**
-     *
-     *
      * @var SaveEventLogsInputEventsItemContext|null
      */
     protected $context;
     /**
-     *
-     *
      * @return int|null
      */
     public function getId(): ?int
@@ -34,8 +28,6 @@ class SaveEventLogsInputEventsItem extends \ArrayObject
         return $this->id;
     }
     /**
-     *
-     *
      * @param int|null $id
      *
      * @return self
@@ -47,8 +39,6 @@ class SaveEventLogsInputEventsItem extends \ArrayObject
         return $this;
     }
     /**
-     *
-     *
      * @return SaveEventLogsInputEventsItemContext|null
      */
     public function getContext(): ?SaveEventLogsInputEventsItemContext
@@ -56,8 +46,6 @@ class SaveEventLogsInputEventsItem extends \ArrayObject
         return $this->context;
     }
     /**
-     *
-     *
      * @param SaveEventLogsInputEventsItemContext|null $context
      *
      * @return self

@@ -13,20 +13,14 @@ class ItemsTypeCountGetResponse200 extends \ArrayObject
         return array_key_exists($property, $this->initialized);
     }
     /**
-     *
-     *
      * @var string|null
      */
     protected $message;
     /**
-     *
-     *
      * @var ItemsTypeCountGetResponse200Data|null
      */
     protected $data;
     /**
-     *
-     *
      * @return string|null
      */
     public function getMessage(): ?string
@@ -34,8 +28,6 @@ class ItemsTypeCountGetResponse200 extends \ArrayObject
         return $this->message;
     }
     /**
-     *
-     *
      * @param string|null $message
      *
      * @return self
@@ -47,8 +39,6 @@ class ItemsTypeCountGetResponse200 extends \ArrayObject
         return $this;
     }
     /**
-     *
-     *
      * @return ItemsTypeCountGetResponse200Data|null
      */
     public function getData(): ?ItemsTypeCountGetResponse200Data
@@ -56,8 +46,6 @@ class ItemsTypeCountGetResponse200 extends \ArrayObject
         return $this->data;
     }
     /**
-     *
-     *
      * @param ItemsTypeCountGetResponse200Data|null $data
      *
      * @return self

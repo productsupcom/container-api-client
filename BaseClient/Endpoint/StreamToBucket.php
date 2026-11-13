@@ -7,8 +7,6 @@ class StreamToBucket extends \Productsup\CDE\ContainerApi\BaseClient\Runtime\Cli
     use \Productsup\CDE\ContainerApi\BaseClient\Runtime\Client\EndpointTrait;
     protected $key;
     /**
-     *
-     *
      * @param string $key
      * @param null|string|resource|\Psr\Http\Message\StreamInterface $requestBody
      */
@@ -39,6 +37,7 @@ class StreamToBucket extends \Productsup\CDE\ContainerApi\BaseClient\Runtime\Cli
     /**
      * {@inheritdoc}
      *
+     * @throws \Productsup\CDE\ContainerApi\BaseClient\Exception\StreamToBucketBadRequestException
      * @throws \Productsup\CDE\ContainerApi\BaseClient\Exception\UnexpectedStatusCodeException
      *
      * @return \Productsup\CDE\ContainerApi\BaseClient\Model\BucketsStreamKeyPutResponse202
@@ -47,8 +46,11 @@ class StreamToBucket extends \Productsup\CDE\ContainerApi\BaseClient\Runtime\Cli
     {
         $status = $response->getStatusCode();
         $body = (string) $response->getBody();
-        if (is_null($contentType) === false && (202 === $status && mb_strpos($contentType, 'application/json') !== false)) {
+        if (is_null($contentType) === false && (202 === $status && mb_strpos(strtolower($contentType), 'application/json') !== false)) {
             return $serializer->deserialize($body, 'Productsup\CDE\ContainerApi\BaseClient\Model\BucketsStreamKeyPutResponse202', 'json');
+        }
+        if (is_null($contentType) === false && (400 === $status && mb_strpos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \Productsup\CDE\ContainerApi\BaseClient\Exception\StreamToBucketBadRequestException($serializer->deserialize($body, 'Productsup\CDE\ContainerApi\BaseClient\Model\BucketsStreamKeyPutResponse400', 'json'), $response);
         }
         throw new \Productsup\CDE\ContainerApi\BaseClient\Exception\UnexpectedStatusCodeException($status, $body);
     }

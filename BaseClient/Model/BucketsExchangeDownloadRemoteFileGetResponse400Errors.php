@@ -13,14 +13,10 @@ class BucketsExchangeDownloadRemoteFileGetResponse400Errors extends \ArrayObject
         return array_key_exists($property, $this->initialized);
     }
     /**
-     *
-     *
      * @var string|null
      */
     protected $remoteFile;
     /**
-     *
-     *
      * @return string|null
      */
     public function getRemoteFile(): ?string
@@ -28,8 +24,6 @@ class BucketsExchangeDownloadRemoteFileGetResponse400Errors extends \ArrayObject
         return $this->remoteFile;
     }
     /**
-     *
-     *
      * @param string|null $remoteFile
      *
      * @return self

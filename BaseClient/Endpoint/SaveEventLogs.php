@@ -6,8 +6,6 @@ class SaveEventLogs extends \Productsup\CDE\ContainerApi\BaseClient\Runtime\Clie
 {
     use \Productsup\CDE\ContainerApi\BaseClient\Runtime\Client\EndpointTrait;
     /**
-     *
-     *
      * @param null|\Productsup\CDE\ContainerApi\BaseClient\Model\SaveEventLogsInput $requestBody
      */
     public function __construct(?\Productsup\CDE\ContainerApi\BaseClient\Model\SaveEventLogsInput $requestBody = null)
@@ -45,10 +43,10 @@ class SaveEventLogs extends \Productsup\CDE\ContainerApi\BaseClient\Runtime\Clie
     {
         $status = $response->getStatusCode();
         $body = (string) $response->getBody();
-        if (is_null($contentType) === false && (201 === $status && mb_strpos($contentType, 'application/json') !== false)) {
+        if (is_null($contentType) === false && (201 === $status && mb_strpos(strtolower($contentType), 'application/json') !== false)) {
             return $serializer->deserialize($body, 'Productsup\CDE\ContainerApi\BaseClient\Model\ActivityEventLogsPostResponse201', 'json');
         }
-        if (is_null($contentType) === false && (400 === $status && mb_strpos($contentType, 'application/json') !== false)) {
+        if (is_null($contentType) === false && (400 === $status && mb_strpos(strtolower($contentType), 'application/json') !== false)) {
             throw new \Productsup\CDE\ContainerApi\BaseClient\Exception\SaveEventLogsBadRequestException($serializer->deserialize($body, 'Productsup\CDE\ContainerApi\BaseClient\Model\ActivityEventLogsPostResponse400', 'json'), $response);
         }
         throw new \Productsup\CDE\ContainerApi\BaseClient\Exception\UnexpectedStatusCodeException($status, $body);

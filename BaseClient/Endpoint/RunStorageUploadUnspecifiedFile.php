@@ -7,8 +7,6 @@ class RunStorageUploadUnspecifiedFile extends \Productsup\CDE\ContainerApi\BaseC
     use \Productsup\CDE\ContainerApi\BaseClient\Runtime\Client\EndpointTrait;
     protected $filename;
     /**
-     *
-     *
      * @param string $filename
      * @param null|string|resource|\Psr\Http\Message\StreamInterface $requestBody
      */
@@ -39,6 +37,7 @@ class RunStorageUploadUnspecifiedFile extends \Productsup\CDE\ContainerApi\BaseC
     /**
      * {@inheritdoc}
      *
+     * @throws \Productsup\CDE\ContainerApi\BaseClient\Exception\RunStorageUploadUnspecifiedFileConflictException
      * @throws \Productsup\CDE\ContainerApi\BaseClient\Exception\UnexpectedStatusCodeException
      *
      * @return \Productsup\CDE\ContainerApi\BaseClient\Model\RunStorageUnspecifiedFilenamePutResponse202
@@ -47,8 +46,11 @@ class RunStorageUploadUnspecifiedFile extends \Productsup\CDE\ContainerApi\BaseC
     {
         $status = $response->getStatusCode();
         $body = (string) $response->getBody();
-        if (is_null($contentType) === false && (202 === $status && mb_strpos($contentType, 'application/json') !== false)) {
+        if (is_null($contentType) === false && (202 === $status && mb_strpos(strtolower($contentType), 'application/json') !== false)) {
             return $serializer->deserialize($body, 'Productsup\CDE\ContainerApi\BaseClient\Model\RunStorageUnspecifiedFilenamePutResponse202', 'json');
+        }
+        if (is_null($contentType) === false && (409 === $status && mb_strpos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \Productsup\CDE\ContainerApi\BaseClient\Exception\RunStorageUploadUnspecifiedFileConflictException($serializer->deserialize($body, 'Productsup\CDE\ContainerApi\BaseClient\Model\RunStorageUnspecifiedFilenamePutResponse409', 'json'), $response);
         }
         throw new \Productsup\CDE\ContainerApi\BaseClient\Exception\UnexpectedStatusCodeException($status, $body);
     }

@@ -13,20 +13,14 @@ class SaveEventLogsInputAdditionalUserInfo extends \ArrayObject
         return array_key_exists($property, $this->initialized);
     }
     /**
-     *
-     *
      * @var string|null
      */
     protected $errors;
     /**
-     *
-     *
      * @var string|null
      */
     protected $description;
     /**
-     *
-     *
      * @return string|null
      */
     public function getErrors(): ?string
@@ -34,8 +28,6 @@ class SaveEventLogsInputAdditionalUserInfo extends \ArrayObject
         return $this->errors;
     }
     /**
-     *
-     *
      * @param string|null $errors
      *
      * @return self
@@ -47,8 +39,6 @@ class SaveEventLogsInputAdditionalUserInfo extends \ArrayObject
         return $this;
     }
     /**
-     *
-     *
      * @return string|null
      */
     public function getDescription(): ?string
@@ -56,8 +46,6 @@ class SaveEventLogsInputAdditionalUserInfo extends \ArrayObject
         return $this->description;
     }
     /**
-     *
-     *
      * @param string|null $description
      *
      * @return self

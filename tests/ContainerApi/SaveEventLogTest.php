@@ -8,9 +8,11 @@ use GuzzleHttp\Client;
 use GuzzleHttp\Handler\MockHandler;
 use GuzzleHttp\Psr7\Response;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
 use Productsup\CDE\ContainerApi\ContainerApi;
 use Productsup\CDE\ContainerApi\BaseClient\Client as BaseClient;
+use Productsup\CDE\ContainerApi\Exception\ApiFailureException;
 
 class SaveEventLogTest extends TestCase
 {
@@ -45,5 +47,19 @@ class SaveEventLogTest extends TestCase
         $expectedPath = "/activity/event-logs";
         $this->assertEquals($expectedPath, $this->handler->getLastRequest()->getUri()->getPath());
         $this->assertEquals($payload, json_decode((string)$this->handler->getLastRequest()->getBody(), true));
+    }
+
+    #[TestWith([400], 'client error')]
+    #[TestWith([503], 'server error')]
+    public function testSaveEventLogRawPayloadWithFailedResponseThrowsApiFailure(int $status): void
+    {
+        self::expectException(ApiFailureException::class);
+        self::expectExceptionCode($status);
+
+        $this->handler->append(
+            new Response($status, ['Content-Type' => 'application/json'], '{"message":"Request failed."}'),
+        );
+
+        $this->api->saveEventLogRawPayload('{"additional_user_info":[],"events":[]}');
     }
 }

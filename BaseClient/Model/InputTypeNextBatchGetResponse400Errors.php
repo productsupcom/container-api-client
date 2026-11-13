@@ -13,14 +13,10 @@ class InputTypeNextBatchGetResponse400Errors extends \ArrayObject
         return array_key_exists($property, $this->initialized);
     }
     /**
-     *
-     *
      * @var string|null
      */
     protected $size;
     /**
-     *
-     *
      * @return string|null
      */
     public function getSize(): ?string
@@ -28,8 +24,6 @@ class InputTypeNextBatchGetResponse400Errors extends \ArrayObject
         return $this->size;
     }
     /**
-     *
-     *
      * @param string|null $size
      *
      * @return self

@@ -6,8 +6,6 @@ class UploadToTransport extends \Productsup\CDE\ContainerApi\BaseClient\Runtime\
 {
     use \Productsup\CDE\ContainerApi\BaseClient\Runtime\Client\EndpointTrait;
     /**
-     *
-     *
      * @param null|\Productsup\CDE\ContainerApi\BaseClient\Model\UploadToTransportInput $requestBody
      */
     public function __construct(?\Productsup\CDE\ContainerApi\BaseClient\Model\UploadToTransportInput $requestBody = null)
@@ -45,10 +43,10 @@ class UploadToTransport extends \Productsup\CDE\ContainerApi\BaseClient\Runtime\
     {
         $status = $response->getStatusCode();
         $body = (string) $response->getBody();
-        if (is_null($contentType) === false && (202 === $status && mb_strpos($contentType, 'application/json') !== false)) {
+        if (is_null($contentType) === false && (202 === $status && mb_strpos(strtolower($contentType), 'application/json') !== false)) {
             return $serializer->deserialize($body, 'Productsup\CDE\ContainerApi\BaseClient\Model\UploadToTransportPostResponse202', 'json');
         }
-        if (is_null($contentType) === false && (400 === $status && mb_strpos($contentType, 'application/json') !== false)) {
+        if (is_null($contentType) === false && (400 === $status && mb_strpos(strtolower($contentType), 'application/json') !== false)) {
             throw new \Productsup\CDE\ContainerApi\BaseClient\Exception\UploadToTransportBadRequestException($serializer->deserialize($body, 'Productsup\CDE\ContainerApi\BaseClient\Model\UploadToTransportPostResponse400', 'json'), $response);
         }
         throw new \Productsup\CDE\ContainerApi\BaseClient\Exception\UnexpectedStatusCodeException($status, $body);

@@ -13,20 +13,14 @@ class InputTypeNextGetResponse200 extends \ArrayObject
         return array_key_exists($property, $this->initialized);
     }
     /**
-     *
-     *
      * @var string|null
      */
     protected $message;
     /**
-     *
-     *
      * @var array<string, mixed>|null
      */
     protected $data;
     /**
-     *
-     *
      * @return string|null
      */
     public function getMessage(): ?string
@@ -34,8 +28,6 @@ class InputTypeNextGetResponse200 extends \ArrayObject
         return $this->message;
     }
     /**
-     *
-     *
      * @param string|null $message
      *
      * @return self
@@ -47,8 +39,6 @@ class InputTypeNextGetResponse200 extends \ArrayObject
         return $this;
     }
     /**
-     *
-     *
      * @return array<string, mixed>|null
      */
     public function getData(): ?iterable
@@ -56,8 +46,6 @@ class InputTypeNextGetResponse200 extends \ArrayObject
         return $this->data;
     }
     /**
-     *
-     *
      * @param array<string, mixed>|null $data
      *
      * @return self

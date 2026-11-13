@@ -26,6 +26,9 @@ trait SpecificWriteTrait
         $this->appendManyToFile(ContainerApiInterface::FILE_FEEDBACK, $items);
     }
 
+    /**
+     * @deprecated Use ContainerApiStream::streamToFile(), which writes every item in one request.
+     */
     public function streamToOutput(\Generator $itemsGenerator): void
     {
         $this->streamTo(ContainerApiInterface::FILE_OUTPUT, $itemsGenerator);
@@ -35,5 +38,8 @@ trait SpecificWriteTrait
 
     abstract public function appendManyToFile(string $file, array $items, ?string $separator = null): void;
 
+    /**
+     * @deprecated Use ContainerApiStream::streamToFile(), which writes every item in one request.
+     */
     abstract public function streamTo(string $file, \Generator $itemsGenerator): void;
 }

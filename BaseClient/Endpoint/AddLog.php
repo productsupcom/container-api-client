@@ -7,8 +7,6 @@ class AddLog extends \Productsup\CDE\ContainerApi\BaseClient\Runtime\Client\Base
     use \Productsup\CDE\ContainerApi\BaseClient\Runtime\Client\EndpointTrait;
     protected $level;
     /**
-     *
-     *
      * @param string $level
      * @param null|\Productsup\CDE\ContainerApi\BaseClient\Model\AddLogInput $requestBody
      */
@@ -40,6 +38,7 @@ class AddLog extends \Productsup\CDE\ContainerApi\BaseClient\Runtime\Client\Base
      * {@inheritdoc}
      *
      * @throws \Productsup\CDE\ContainerApi\BaseClient\Exception\AddLogBadRequestException
+     * @throws \Productsup\CDE\ContainerApi\BaseClient\Exception\AddLogTooManyRequestsException
      * @throws \Productsup\CDE\ContainerApi\BaseClient\Exception\UnexpectedStatusCodeException
      *
      * @return \Productsup\CDE\ContainerApi\BaseClient\Model\ActivityLogsLevelPostResponse201
@@ -48,11 +47,14 @@ class AddLog extends \Productsup\CDE\ContainerApi\BaseClient\Runtime\Client\Base
     {
         $status = $response->getStatusCode();
         $body = (string) $response->getBody();
-        if (is_null($contentType) === false && (201 === $status && mb_strpos($contentType, 'application/json') !== false)) {
+        if (is_null($contentType) === false && (201 === $status && mb_strpos(strtolower($contentType), 'application/json') !== false)) {
             return $serializer->deserialize($body, 'Productsup\CDE\ContainerApi\BaseClient\Model\ActivityLogsLevelPostResponse201', 'json');
         }
-        if (is_null($contentType) === false && (400 === $status && mb_strpos($contentType, 'application/json') !== false)) {
+        if (is_null($contentType) === false && (400 === $status && mb_strpos(strtolower($contentType), 'application/json') !== false)) {
             throw new \Productsup\CDE\ContainerApi\BaseClient\Exception\AddLogBadRequestException($serializer->deserialize($body, 'Productsup\CDE\ContainerApi\BaseClient\Model\ActivityLogsLevelPostResponse400', 'json'), $response);
+        }
+        if (is_null($contentType) === false && (429 === $status && mb_strpos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \Productsup\CDE\ContainerApi\BaseClient\Exception\AddLogTooManyRequestsException($serializer->deserialize($body, 'Productsup\CDE\ContainerApi\BaseClient\Model\ActivityLogsLevelPostResponse429', 'json'), $response);
         }
         throw new \Productsup\CDE\ContainerApi\BaseClient\Exception\UnexpectedStatusCodeException($status, $body);
     }

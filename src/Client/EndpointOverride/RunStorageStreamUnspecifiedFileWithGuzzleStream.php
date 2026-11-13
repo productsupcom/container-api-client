@@ -8,11 +8,6 @@ use Productsup\CDE\ContainerApi\BaseClient\Endpoint\RunStorageStreamUnspecifiedF
 
 class RunStorageStreamUnspecifiedFileWithGuzzleStream extends RunStorageStreamUnspecifiedFile
 {
-    public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer, $streamFactory = null): array
-    {
-        return [['stream' => 'true'], null];
-    }
-
     protected function transformResponseBody(\Psr\Http\Message\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
     {
         return $response;

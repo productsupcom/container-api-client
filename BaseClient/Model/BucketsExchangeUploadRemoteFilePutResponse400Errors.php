@@ -13,14 +13,10 @@ class BucketsExchangeUploadRemoteFilePutResponse400Errors extends \ArrayObject
         return array_key_exists($property, $this->initialized);
     }
     /**
-     *
-     *
      * @var string|null
      */
     protected $sourceFile;
     /**
-     *
-     *
      * @return string|null
      */
     public function getSourceFile(): ?string
@@ -28,8 +24,6 @@ class BucketsExchangeUploadRemoteFilePutResponse400Errors extends \ArrayObject
         return $this->sourceFile;
     }
     /**
-     *
-     *
      * @param string|null $sourceFile
      *
      * @return self

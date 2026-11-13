@@ -6,11 +6,9 @@ class ListOnTransport extends \Productsup\CDE\ContainerApi\BaseClient\Runtime\Cl
 {
     use \Productsup\CDE\ContainerApi\BaseClient\Runtime\Client\EndpointTrait;
     /**
-     *
-     *
-     * @param array $queryParameters {
-     *     @var string $site_channel_id Site Channel ID
-     * }
+     * @param array{
+     *    "site_channel_id"?: string, //Site Channel ID
+     * } $queryParameters
      */
     public function __construct(array $queryParameters = [])
     {
@@ -53,7 +51,7 @@ class ListOnTransport extends \Productsup\CDE\ContainerApi\BaseClient\Runtime\Cl
     {
         $status = $response->getStatusCode();
         $body = (string) $response->getBody();
-        if (is_null($contentType) === false && (400 === $status && mb_strpos($contentType, 'application/json') !== false)) {
+        if (is_null($contentType) === false && (400 === $status && mb_strpos(strtolower($contentType), 'application/json') !== false)) {
             throw new \Productsup\CDE\ContainerApi\BaseClient\Exception\ListOnTransportBadRequestException($serializer->deserialize($body, 'Productsup\CDE\ContainerApi\BaseClient\Model\ListOnTransportGetResponse400', 'json'), $response);
         }
         throw new \Productsup\CDE\ContainerApi\BaseClient\Exception\UnexpectedStatusCodeException($status, $body);

@@ -13,14 +13,10 @@ class SaveEventLogsInputEventsItemContext extends \ArrayObject
         return array_key_exists($property, $this->initialized);
     }
     /**
-     *
-     *
      * @var string|null
      */
     protected $event0Key;
     /**
-     *
-     *
      * @return string|null
      */
     public function getEvent0Key(): ?string
@@ -28,8 +24,6 @@ class SaveEventLogsInputEventsItemContext extends \ArrayObject
         return $this->event0Key;
     }
     /**
-     *
-     *
      * @param string|null $event0Key
      *
      * @return self

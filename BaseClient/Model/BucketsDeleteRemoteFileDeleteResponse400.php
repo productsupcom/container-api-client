@@ -13,20 +13,14 @@ class BucketsDeleteRemoteFileDeleteResponse400 extends \ArrayObject
         return array_key_exists($property, $this->initialized);
     }
     /**
-     *
-     *
      * @var string|null
      */
     protected $message;
     /**
-     *
-     *
      * @var BucketsDeleteRemoteFileDeleteResponse400Errors|null
      */
     protected $errors;
     /**
-     *
-     *
      * @return string|null
      */
     public function getMessage(): ?string
@@ -34,8 +28,6 @@ class BucketsDeleteRemoteFileDeleteResponse400 extends \ArrayObject
         return $this->message;
     }
     /**
-     *
-     *
      * @param string|null $message
      *
      * @return self
@@ -47,8 +39,6 @@ class BucketsDeleteRemoteFileDeleteResponse400 extends \ArrayObject
         return $this;
     }
     /**
-     *
-     *
      * @return BucketsDeleteRemoteFileDeleteResponse400Errors|null
      */
     public function getErrors(): ?BucketsDeleteRemoteFileDeleteResponse400Errors
@@ -56,8 +46,6 @@ class BucketsDeleteRemoteFileDeleteResponse400 extends \ArrayObject
         return $this->errors;
     }
     /**
-     *
-     *
      * @param BucketsDeleteRemoteFileDeleteResponse400Errors|null $errors
      *
      * @return self

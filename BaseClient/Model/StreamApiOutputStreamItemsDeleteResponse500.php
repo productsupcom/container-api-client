@@ -2,7 +2,7 @@
 
 namespace Productsup\CDE\ContainerApi\BaseClient\Model;
 
-class OutputOutputNestedPostResponse400Errors extends \ArrayObject
+class StreamApiOutputStreamItemsDeleteResponse500 extends \ArrayObject
 {
     /**
      * @var array
@@ -13,31 +13,25 @@ class OutputOutputNestedPostResponse400Errors extends \ArrayObject
         return array_key_exists($property, $this->initialized);
     }
     /**
-     *
-     *
      * @var string|null
      */
-    protected $data;
+    protected $message;
     /**
-     *
-     *
      * @return string|null
      */
-    public function getData(): ?string
+    public function getMessage(): ?string
     {
-        return $this->data;
+        return $this->message;
     }
     /**
-     *
-     *
-     * @param string|null $data
+     * @param string|null $message
      *
      * @return self
      */
-    public function setData(?string $data): self
+    public function setMessage(?string $message): self
     {
-        $this->initialized['data'] = true;
-        $this->data = $data;
+        $this->initialized['message'] = true;
+        $this->message = $message;
         return $this;
     }
 }

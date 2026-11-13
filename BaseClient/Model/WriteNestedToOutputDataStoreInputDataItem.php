@@ -13,32 +13,22 @@ class WriteNestedToOutputDataStoreInputDataItem extends \ArrayObject
         return array_key_exists($property, $this->initialized);
     }
     /**
-     *
-     *
      * @var int|null
      */
     protected $productID;
     /**
-     *
-     *
      * @var string|null
      */
     protected $productName;
     /**
-     *
-     *
      * @var list<WriteNestedToOutputDataStoreInputDataItemNestedItem>|null
      */
     protected $nested;
     /**
-     *
-     *
      * @var bool|null
      */
     protected $restrictedData;
     /**
-     *
-     *
      * @return int|null
      */
     public function getProductID(): ?int
@@ -46,8 +36,6 @@ class WriteNestedToOutputDataStoreInputDataItem extends \ArrayObject
         return $this->productID;
     }
     /**
-     *
-     *
      * @param int|null $productID
      *
      * @return self
@@ -59,8 +47,6 @@ class WriteNestedToOutputDataStoreInputDataItem extends \ArrayObject
         return $this;
     }
     /**
-     *
-     *
      * @return string|null
      */
     public function getProductName(): ?string
@@ -68,8 +54,6 @@ class WriteNestedToOutputDataStoreInputDataItem extends \ArrayObject
         return $this->productName;
     }
     /**
-     *
-     *
      * @param string|null $productName
      *
      * @return self
@@ -81,8 +65,6 @@ class WriteNestedToOutputDataStoreInputDataItem extends \ArrayObject
         return $this;
     }
     /**
-     *
-     *
      * @return list<WriteNestedToOutputDataStoreInputDataItemNestedItem>|null
      */
     public function getNested(): ?array
@@ -90,8 +72,6 @@ class WriteNestedToOutputDataStoreInputDataItem extends \ArrayObject
         return $this->nested;
     }
     /**
-     *
-     *
      * @param list<WriteNestedToOutputDataStoreInputDataItemNestedItem>|null $nested
      *
      * @return self
@@ -103,8 +83,6 @@ class WriteNestedToOutputDataStoreInputDataItem extends \ArrayObject
         return $this;
     }
     /**
-     *
-     *
      * @return bool|null
      */
     public function getRestrictedData(): ?bool
@@ -112,8 +90,6 @@ class WriteNestedToOutputDataStoreInputDataItem extends \ArrayObject
         return $this->restrictedData;
     }
     /**
-     *
-     *
      * @param bool|null $restrictedData
      *
      * @return self

@@ -8,7 +8,6 @@ class RestartCursorInputFile extends \Productsup\CDE\ContainerApi\BaseClient\Run
     protected $type;
     /**
      * Resetting the cursor means the next item/batch will start from the beginning again. WARNING: Type "full" is deprecated. Use "input" instead.
-     *
      * @param string $type
      */
     public function __construct(string $type)
@@ -42,7 +41,7 @@ class RestartCursorInputFile extends \Productsup\CDE\ContainerApi\BaseClient\Run
     {
         $status = $response->getStatusCode();
         $body = (string) $response->getBody();
-        if (is_null($contentType) === false && (200 === $status && mb_strpos($contentType, 'application/json') !== false)) {
+        if (is_null($contentType) === false && (200 === $status && mb_strpos(strtolower($contentType), 'application/json') !== false)) {
             return $serializer->deserialize($body, 'Productsup\CDE\ContainerApi\BaseClient\Model\InputTypeRestartGetResponse200', 'json');
         }
         throw new \Productsup\CDE\ContainerApi\BaseClient\Exception\UnexpectedStatusCodeException($status, $body);

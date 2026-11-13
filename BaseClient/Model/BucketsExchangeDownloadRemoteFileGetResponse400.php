@@ -13,20 +13,14 @@ class BucketsExchangeDownloadRemoteFileGetResponse400 extends \ArrayObject
         return array_key_exists($property, $this->initialized);
     }
     /**
-     *
-     *
      * @var string|null
      */
     protected $message;
     /**
-     *
-     *
      * @var BucketsExchangeDownloadRemoteFileGetResponse400Errors|null
      */
     protected $errors;
     /**
-     *
-     *
      * @return string|null
      */
     public function getMessage(): ?string
@@ -34,8 +28,6 @@ class BucketsExchangeDownloadRemoteFileGetResponse400 extends \ArrayObject
         return $this->message;
     }
     /**
-     *
-     *
      * @param string|null $message
      *
      * @return self
@@ -47,8 +39,6 @@ class BucketsExchangeDownloadRemoteFileGetResponse400 extends \ArrayObject
         return $this;
     }
     /**
-     *
-     *
      * @return BucketsExchangeDownloadRemoteFileGetResponse400Errors|null
      */
     public function getErrors(): ?BucketsExchangeDownloadRemoteFileGetResponse400Errors
@@ -56,8 +46,6 @@ class BucketsExchangeDownloadRemoteFileGetResponse400 extends \ArrayObject
         return $this->errors;
     }
     /**
-     *
-     *
      * @param BucketsExchangeDownloadRemoteFileGetResponse400Errors|null $errors
      *
      * @return self

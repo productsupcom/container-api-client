@@ -13,20 +13,14 @@ class ListOnTransportGetResponse400 extends \ArrayObject
         return array_key_exists($property, $this->initialized);
     }
     /**
-     *
-     *
      * @var string|null
      */
     protected $message;
     /**
-     *
-     *
      * @var ListOnTransportGetResponse400Errors|null
      */
     protected $errors;
     /**
-     *
-     *
      * @return string|null
      */
     public function getMessage(): ?string
@@ -34,8 +28,6 @@ class ListOnTransportGetResponse400 extends \ArrayObject
         return $this->message;
     }
     /**
-     *
-     *
      * @param string|null $message
      *
      * @return self
@@ -47,8 +39,6 @@ class ListOnTransportGetResponse400 extends \ArrayObject
         return $this;
     }
     /**
-     *
-     *
      * @return ListOnTransportGetResponse400Errors|null
      */
     public function getErrors(): ?ListOnTransportGetResponse400Errors
@@ -56,8 +46,6 @@ class ListOnTransportGetResponse400 extends \ArrayObject
         return $this->errors;
     }
     /**
-     *
-     *
      * @param ListOnTransportGetResponse400Errors|null $errors
      *
      * @return self

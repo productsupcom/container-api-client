@@ -13,14 +13,10 @@ class WriteNestedToOutputDataStoreInput extends \ArrayObject
         return array_key_exists($property, $this->initialized);
     }
     /**
-     *
-     *
      * @var list<WriteNestedToOutputDataStoreInputDataItem>|null
      */
     protected $data;
     /**
-     *
-     *
      * @return list<WriteNestedToOutputDataStoreInputDataItem>|null
      */
     public function getData(): ?array
@@ -28,8 +24,6 @@ class WriteNestedToOutputDataStoreInput extends \ArrayObject
         return $this->data;
     }
     /**
-     *
-     *
      * @param list<WriteNestedToOutputDataStoreInputDataItem>|null $data
      *
      * @return self

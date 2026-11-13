@@ -8,7 +8,6 @@ class ItemsCountInputFile extends \Productsup\CDE\ContainerApi\BaseClient\Runtim
     protected $type;
     /**
      * Will return the row count of the file. WARNING: Type "full" is deprecated. Use "input" instead.
-     *
      * @param string $type
      */
     public function __construct(string $type)
@@ -42,7 +41,7 @@ class ItemsCountInputFile extends \Productsup\CDE\ContainerApi\BaseClient\Runtim
     {
         $status = $response->getStatusCode();
         $body = (string) $response->getBody();
-        if (is_null($contentType) === false && (200 === $status && mb_strpos($contentType, 'application/json') !== false)) {
+        if (is_null($contentType) === false && (200 === $status && mb_strpos(strtolower($contentType), 'application/json') !== false)) {
             return $serializer->deserialize($body, 'Productsup\CDE\ContainerApi\BaseClient\Model\ItemsTypeCountGetResponse200', 'json');
         }
         throw new \Productsup\CDE\ContainerApi\BaseClient\Exception\UnexpectedStatusCodeException($status, $body);

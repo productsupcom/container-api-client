@@ -13,20 +13,14 @@ class ActivityEventLogsPostResponse400Errors extends \ArrayObject
         return array_key_exists($property, $this->initialized);
     }
     /**
-     *
-     *
      * @var string|null
      */
     protected $additionalUserInfo;
     /**
-     *
-     *
      * @var string|null
      */
     protected $events;
     /**
-     *
-     *
      * @return string|null
      */
     public function getAdditionalUserInfo(): ?string
@@ -34,8 +28,6 @@ class ActivityEventLogsPostResponse400Errors extends \ArrayObject
         return $this->additionalUserInfo;
     }
     /**
-     *
-     *
      * @param string|null $additionalUserInfo
      *
      * @return self
@@ -47,8 +39,6 @@ class ActivityEventLogsPostResponse400Errors extends \ArrayObject
         return $this;
     }
     /**
-     *
-     *
      * @return string|null
      */
     public function getEvents(): ?string
@@ -56,8 +46,6 @@ class ActivityEventLogsPostResponse400Errors extends \ArrayObject
         return $this->events;
     }
     /**
-     *
-     *
      * @param string|null $events
      *
      * @return self

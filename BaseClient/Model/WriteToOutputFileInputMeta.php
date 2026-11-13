@@ -13,14 +13,10 @@ class WriteToOutputFileInputMeta extends \ArrayObject
         return array_key_exists($property, $this->initialized);
     }
     /**
-     *
-     *
      * @var string|null
      */
     protected $separator;
     /**
-     *
-     *
      * @return string|null
      */
     public function getSeparator(): ?string
@@ -28,8 +24,6 @@ class WriteToOutputFileInputMeta extends \ArrayObject
         return $this->separator;
     }
     /**
-     *
-     *
      * @param string|null $separator
      *
      * @return self

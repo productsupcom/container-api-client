@@ -5,8 +5,12 @@ declare(strict_types=1);
 namespace Productsup\CDE\ContainerApi;
 
 use Productsup\CDE\ContainerApi\BaseClient\Model\InputTypeNextGetResponse200;
+use Productsup\CDE\ContainerApi\BaseClient\Model\UploadToTransportPostResponse202;
 use Productsup\CDE\ContainerApi\Exception\ApiFailureException;
 use Productsup\CDE\ContainerApi\Exception\FileNotFoundException;
+use Productsup\CDE\ContainerApi\Exception\LogFailed;
+use Productsup\CDE\ContainerApi\Exception\NotificationFailed;
+use Productsup\CDE\ContainerApi\Exception\UploadToTransportFailed;
 use Productsup\CDE\ContainerApi\Model\Classification;
 use Productsup\CDE\ContainerApi\Model\Process;
 use Psr\Http\Message\StreamInterface;
@@ -54,6 +58,9 @@ interface ContainerApiInterface
 
     public function appendToOutputFile(array $item): void;
 
+    /**
+     * @throws ApiFailureException
+     */
     public function appendToOutputFileRawPayload(string $file, string $jsonPayload): void;
 
     public function appendManyToOutputFile(array $items): void;
@@ -62,16 +69,36 @@ interface ContainerApiInterface
 
     public function appendManyToFeedbackFile(array $items): void;
 
+    /**
+     * @throws ApiFailureException
+     */
     public function appendToFile(string $file, array $item, ?string $separator = null): void;
 
+    /**
+     * @throws ApiFailureException
+     */
     public function appendManyToFile(string $file, array $items, ?string $separator = null): void;
 
+    /**
+     * @deprecated Use ContainerApiStream::streamFromFile(), which reads every item in one request.
+     */
     public function streamFrom(string $file, array $queryParameters = []): \Generator;
 
+    /**
+     * @deprecated Use ContainerApiStream::streamFromFile(), which reads every item in one request.
+     */
     public function streamFromInput(array $queryParameters = []): \Generator;
 
+    /**
+     * @deprecated Use ContainerApiStream::streamToFile(), which writes every item in one request.
+     *
+     * @throws ApiFailureException
+     */
     public function streamTo(string $file, \Generator $itemsGenerator): void;
 
+    /**
+     * @deprecated Use ContainerApiStream::streamToFile(), which writes every item in one request.
+     */
     public function streamToOutput(\Generator $itemsGenerator): void;
 
     /**
@@ -80,6 +107,10 @@ interface ContainerApiInterface
      */
     public function yieldFromFile(string $file, array $queryParameters = []): \Traversable;
 
+    /**
+     * @throws FileNotFoundException
+     * @throws ApiFailureException
+     */
     public function nextFromFile(string $file, array $queryParameters = []): ?InputTypeNextGetResponse200;
 
     /**
@@ -94,12 +125,24 @@ interface ContainerApiInterface
 
     public function storeToInternalStorage(string $localPath, string $remotePath): string;
 
+    /**
+     * @throws LogFailed
+     */
     public function log(string $level, string $message, array $context = []): void;
 
+    /**
+     * @throws LogFailed
+     */
     public function sendLog(string $level, string $message, array $context = []): void;
 
+    /**
+     * @throws NotificationFailed
+     */
     public function sendNotification(string $level, string $message, array $context = []): void;
 
+    /**
+     * @throws ApiFailureException
+     */
     public function saveEventLogRawPayload(string $jsonPayload): void;
 
     public function debug(string $message, array $context = []): void;
@@ -146,7 +189,17 @@ interface ContainerApiInterface
 
     public function uploadObjectFromExchangeFolderToBucket(string $pathToLocalFile, string $remoteBucketKey): string;
 
-    public function uploadToTransport(string $pathToLocalFile, string $remoteFilePath): string;
+    /**
+     * @throws UploadToTransportFailed
+     */
+    public function uploadToTransport(string $pathToLocalFile, string $remoteFilePath): UploadToTransportPostResponse202;
+
+    /**
+     * @return array<int, mixed>
+     *
+     * @throws ApiFailureException
+     */
+    public function listOnTransport(array $queryParameters = []): array;
 
     public function downloadObjectFromBucketToExchangeFolder(string $remoteBucketKey): string;
 
@@ -162,11 +215,70 @@ interface ContainerApiInterface
 
     public function streamToInternalStorageKey(StreamInterface $stream, string $key): void;
 
+    /**
+     * @throws ApiFailureException
+     */
     public function streamFromInternalStorageKey(string $key): StreamInterface;
 
+    /**
+     * @throws ApiFailureException
+     */
     public function streamDataToExchangeStorageKey(string $data, string $key): void;
 
+    /**
+     * @throws ApiFailureException
+     */
     public function streamToExchangeStorageKey(StreamInterface $stream, string $key): void;
 
+    /**
+     * @throws ApiFailureException
+     */
     public function streamFromExchangeStorageKey(string $key): StreamInterface;
+
+    /**
+     * @throws ApiFailureException
+     */
+    public function readInputStreamItems(): StreamInterface;
+
+    /**
+     * @throws ApiFailureException
+     */
+    public function writeCreateItemsToOutputStream(StreamInterface $payload): void;
+
+    /**
+     * @throws ApiFailureException
+     */
+    public function writeUpdateItemsToOutputStream(StreamInterface $payload): void;
+
+    /**
+     * @throws ApiFailureException
+     */
+    public function writeReplaceItemsToOutputStream(StreamInterface $payload): void;
+
+    /**
+     * @throws ApiFailureException
+     */
+    public function writeDeleteItemsToOutputStream(StreamInterface $payload): void;
+
+    /**
+     * @throws ApiFailureException
+     */
+    public function deleteAllFromOutputStream(): void;
+
+    /**
+     * @throws ApiFailureException
+     */
+    public function readInputStreamOffsets(): string;
+
+    /**
+     * @throws ApiFailureException
+     */
+    public function commitInputStreamOffsets(string $jsonPayload): void;
+
+    /**
+     * @return array{input_stream_id?: string, output_stream_id?: string}
+     *
+     * @throws ApiFailureException
+     */
+    public function readStreamContext(): array;
 }

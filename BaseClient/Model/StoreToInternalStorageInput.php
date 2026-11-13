@@ -13,20 +13,14 @@ class StoreToInternalStorageInput extends \ArrayObject
         return array_key_exists($property, $this->initialized);
     }
     /**
-     *
-     *
      * @var string|null
      */
     protected $sourceFile;
     /**
-     *
-     *
      * @var string|null
      */
     protected $remoteFile;
     /**
-     *
-     *
      * @return string|null
      */
     public function getSourceFile(): ?string
@@ -34,8 +28,6 @@ class StoreToInternalStorageInput extends \ArrayObject
         return $this->sourceFile;
     }
     /**
-     *
-     *
      * @param string|null $sourceFile
      *
      * @return self
@@ -47,8 +39,6 @@ class StoreToInternalStorageInput extends \ArrayObject
         return $this;
     }
     /**
-     *
-     *
      * @return string|null
      */
     public function getRemoteFile(): ?string
@@ -56,8 +46,6 @@ class StoreToInternalStorageInput extends \ArrayObject
         return $this->remoteFile;
     }
     /**
-     *
-     *
      * @param string|null $remoteFile
      *
      * @return self

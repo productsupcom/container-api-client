@@ -34,11 +34,17 @@ class UploadToTransportTest extends TestCase
         $this->handler->append(
             new Response(202, $this->json(), json_encode([
                 'message' => 'successful operation.',
+                'data'    => [
+                    'key'  => 'path-to-remote-file.txt',
+                    'path' => 'https://transport.example/path-to-remote-file.txt',
+                ],
             ])),
         );
 
         $response = $this->api->uploadToTransport('path-to-local-file.txt', 'path-to-remote-file.txt');
-        $this->assertEquals('successful operation.', $response);
+        $this->assertEquals('successful operation.', $response->getMessage());
+        $this->assertEquals('path-to-remote-file.txt', $response->getData()->getKey());
+        $this->assertEquals('https://transport.example/path-to-remote-file.txt', $response->getData()->getPath());
         $this->assertEquals('/upload/to-transport', $this->handler->getLastRequest()->getUri()->getPath());
         $contents = $this->handler->getLastRequest()->getBody()->getContents();
         $this->assertEquals('{"source_file":"path-to-local-file.txt","remote_file":"path-to-remote-file.txt"}', $contents);

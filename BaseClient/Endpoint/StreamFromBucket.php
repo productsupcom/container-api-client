@@ -6,14 +6,15 @@ class StreamFromBucket extends \Productsup\CDE\ContainerApi\BaseClient\Runtime\C
 {
     use \Productsup\CDE\ContainerApi\BaseClient\Runtime\Client\EndpointTrait;
     protected $key;
+    protected $accept;
     /**
-     *
-     *
      * @param string $key
+     * @param array $accept Accept content header application/octet-stream|application/json
      */
-    public function __construct(string $key)
+    public function __construct(string $key, array $accept = [])
     {
         $this->key = $key;
+        $this->accept = $accept;
     }
     public function getMethod(): string
     {
@@ -29,11 +30,15 @@ class StreamFromBucket extends \Productsup\CDE\ContainerApi\BaseClient\Runtime\C
     }
     public function getExtraHeaders(): array
     {
-        return ['Accept' => ['application/octet-stream']];
+        if (empty($this->accept)) {
+            return ['Accept' => ['application/octet-stream', 'application/json']];
+        }
+        return $this->accept;
     }
     /**
      * {@inheritdoc}
      *
+     * @throws \Productsup\CDE\ContainerApi\BaseClient\Exception\StreamFromBucketBadRequestException
      * @throws \Productsup\CDE\ContainerApi\BaseClient\Exception\UnexpectedStatusCodeException
      *
      * @return
@@ -43,6 +48,9 @@ class StreamFromBucket extends \Productsup\CDE\ContainerApi\BaseClient\Runtime\C
         $status = $response->getStatusCode();
         $body = (string) $response->getBody();
         if (200 === $status) {
+        }
+        if (is_null($contentType) === false && (400 === $status && mb_strpos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \Productsup\CDE\ContainerApi\BaseClient\Exception\StreamFromBucketBadRequestException($serializer->deserialize($body, 'Productsup\CDE\ContainerApi\BaseClient\Model\BucketsStreamKeyGetResponse400', 'json'), $response);
         }
         throw new \Productsup\CDE\ContainerApi\BaseClient\Exception\UnexpectedStatusCodeException($status, $body);
     }

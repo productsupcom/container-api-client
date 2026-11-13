@@ -13,20 +13,14 @@ class AddLogInput extends \ArrayObject
         return array_key_exists($property, $this->initialized);
     }
     /**
-     *
-     *
      * @var string|null
      */
     protected $message;
     /**
-     *
-     *
      * @var array<string, mixed>|null
      */
     protected $context;
     /**
-     *
-     *
      * @return string|null
      */
     public function getMessage(): ?string
@@ -34,8 +28,6 @@ class AddLogInput extends \ArrayObject
         return $this->message;
     }
     /**
-     *
-     *
      * @param string|null $message
      *
      * @return self
@@ -47,8 +39,6 @@ class AddLogInput extends \ArrayObject
         return $this;
     }
     /**
-     *
-     *
      * @return array<string, mixed>|null
      */
     public function getContext(): ?iterable
@@ -56,8 +46,6 @@ class AddLogInput extends \ArrayObject
         return $this->context;
     }
     /**
-     *
-     *
      * @param array<string, mixed>|null $context
      *
      * @return self

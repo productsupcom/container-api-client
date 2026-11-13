@@ -16,6 +16,9 @@ trait SpecificReadTrait
         yield from $this->yieldBatchFromFile(ContainerApiInterface::FILE_INPUT, $this->queryParamsForNextBatch($batchSize, $queryParameters));
     }
 
+    /**
+     * @deprecated Use ContainerApiStream::streamFromFile(), which reads every item in one request.
+     */
     public function streamFromInput(array $queryParameters = []): \Generator
     {
         yield from $this->streamFrom(ContainerApiInterface::FILE_INPUT, $queryParameters);

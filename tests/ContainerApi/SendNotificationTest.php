@@ -76,6 +76,18 @@ class SendNotificationTest extends TestCase
         }
     }
 
+    public function testSendNotificationWithTooManyRequestsThrowsNotificationFailed(): void
+    {
+        self::expectException(NotificationFailed::class);
+        self::expectExceptionCode(429);
+
+        $this->handler->append(
+            new Response(429, $this->json(), '{"message":"Notifications rate limit exceeded."}'),
+        );
+
+        $this->api->sendNotification('info', 'notification message');
+    }
+
     public static function dataSendNotificationWithLevel(): array
     {
         return [

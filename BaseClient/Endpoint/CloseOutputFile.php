@@ -8,7 +8,6 @@ class CloseOutputFile extends \Productsup\CDE\ContainerApi\BaseClient\Runtime\Cl
     protected $type;
     /**
      * Although this route works, it is intended to be use by a CLI command for maintenance reasons
-     *
      * @param string $type
      */
     public function __construct(string $type)

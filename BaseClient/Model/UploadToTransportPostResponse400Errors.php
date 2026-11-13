@@ -13,31 +13,25 @@ class UploadToTransportPostResponse400Errors extends \ArrayObject
         return array_key_exists($property, $this->initialized);
     }
     /**
-     *
-     *
      * @var string|null
      */
-    protected $sourceFile;
+    protected $remoteFile;
     /**
-     *
-     *
      * @return string|null
      */
-    public function getSourceFile(): ?string
+    public function getRemoteFile(): ?string
     {
-        return $this->sourceFile;
+        return $this->remoteFile;
     }
     /**
-     *
-     *
-     * @param string|null $sourceFile
+     * @param string|null $remoteFile
      *
      * @return self
      */
-    public function setSourceFile(?string $sourceFile): self
+    public function setRemoteFile(?string $remoteFile): self
     {
-        $this->initialized['sourceFile'] = true;
-        $this->sourceFile = $sourceFile;
+        $this->initialized['remoteFile'] = true;
+        $this->remoteFile = $remoteFile;
         return $this;
     }
 }

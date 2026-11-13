@@ -13,14 +13,10 @@ class ItemsTypeCountGetResponse200Data extends \ArrayObject
         return array_key_exists($property, $this->initialized);
     }
     /**
-     *
-     *
      * @var int|null
      */
     protected $count;
     /**
-     *
-     *
      * @return int|null
      */
     public function getCount(): ?int
@@ -28,8 +24,6 @@ class ItemsTypeCountGetResponse200Data extends \ArrayObject
         return $this->count;
     }
     /**
-     *
-     *
      * @param int|null $count
      *
      * @return self

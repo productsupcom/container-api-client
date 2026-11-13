@@ -8,7 +8,6 @@ class BucketExchangeUpload extends \Productsup\CDE\ContainerApi\BaseClient\Runti
     protected $remoteFile;
     /**
      * This endpoint is now deprecated and should no longer be used. Please use PUT /buckets/stream/{key} instead.
-     *
      * @param string $remoteFile
      * @param null|\Productsup\CDE\ContainerApi\BaseClient\Model\BucketExchangeUploadInput $requestBody
      */
@@ -48,10 +47,10 @@ class BucketExchangeUpload extends \Productsup\CDE\ContainerApi\BaseClient\Runti
     {
         $status = $response->getStatusCode();
         $body = (string) $response->getBody();
-        if (is_null($contentType) === false && (202 === $status && mb_strpos($contentType, 'application/json') !== false)) {
+        if (is_null($contentType) === false && (202 === $status && mb_strpos(strtolower($contentType), 'application/json') !== false)) {
             return $serializer->deserialize($body, 'Productsup\CDE\ContainerApi\BaseClient\Model\BucketsExchangeUploadRemoteFilePutResponse202', 'json');
         }
-        if (is_null($contentType) === false && (400 === $status && mb_strpos($contentType, 'application/json') !== false)) {
+        if (is_null($contentType) === false && (400 === $status && mb_strpos(strtolower($contentType), 'application/json') !== false)) {
             throw new \Productsup\CDE\ContainerApi\BaseClient\Exception\BucketExchangeUploadBadRequestException($serializer->deserialize($body, 'Productsup\CDE\ContainerApi\BaseClient\Model\BucketsExchangeUploadRemoteFilePutResponse400', 'json'), $response);
         }
         throw new \Productsup\CDE\ContainerApi\BaseClient\Exception\UnexpectedStatusCodeException($status, $body);

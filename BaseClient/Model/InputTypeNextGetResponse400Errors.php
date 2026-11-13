@@ -13,14 +13,10 @@ class InputTypeNextGetResponse400Errors extends \ArrayObject
         return array_key_exists($property, $this->initialized);
     }
     /**
-     *
-     *
      * @var string|null
      */
     protected $classificationId;
     /**
-     *
-     *
      * @return string|null
      */
     public function getClassificationId(): ?string
@@ -28,8 +24,6 @@ class InputTypeNextGetResponse400Errors extends \ArrayObject
         return $this->classificationId;
     }
     /**
-     *
-     *
      * @param string|null $classificationId
      *
      * @return self

@@ -13,20 +13,10 @@ class OutputOutputNestedPostResponse400 extends \ArrayObject
         return array_key_exists($property, $this->initialized);
     }
     /**
-     *
-     *
      * @var string|null
      */
     protected $message;
     /**
-     *
-     *
-     * @var OutputOutputNestedPostResponse400Errors|null
-     */
-    protected $errors;
-    /**
-     *
-     *
      * @return string|null
      */
     public function getMessage(): ?string
@@ -34,8 +24,6 @@ class OutputOutputNestedPostResponse400 extends \ArrayObject
         return $this->message;
     }
     /**
-     *
-     *
      * @param string|null $message
      *
      * @return self
@@ -44,28 +32,6 @@ class OutputOutputNestedPostResponse400 extends \ArrayObject
     {
         $this->initialized['message'] = true;
         $this->message = $message;
-        return $this;
-    }
-    /**
-     *
-     *
-     * @return OutputOutputNestedPostResponse400Errors|null
-     */
-    public function getErrors(): ?OutputOutputNestedPostResponse400Errors
-    {
-        return $this->errors;
-    }
-    /**
-     *
-     *
-     * @param OutputOutputNestedPostResponse400Errors|null $errors
-     *
-     * @return self
-     */
-    public function setErrors(?OutputOutputNestedPostResponse400Errors $errors): self
-    {
-        $this->initialized['errors'] = true;
-        $this->errors = $errors;
         return $this;
     }
 }

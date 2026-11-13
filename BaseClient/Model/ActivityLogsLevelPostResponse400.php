@@ -13,20 +13,14 @@ class ActivityLogsLevelPostResponse400 extends \ArrayObject
         return array_key_exists($property, $this->initialized);
     }
     /**
-     *
-     *
      * @var string|null
      */
     protected $message;
     /**
-     *
-     *
      * @var ActivityLogsLevelPostResponse400Errors|null
      */
     protected $errors;
     /**
-     *
-     *
      * @return string|null
      */
     public function getMessage(): ?string
@@ -34,8 +28,6 @@ class ActivityLogsLevelPostResponse400 extends \ArrayObject
         return $this->message;
     }
     /**
-     *
-     *
      * @param string|null $message
      *
      * @return self
@@ -47,8 +39,6 @@ class ActivityLogsLevelPostResponse400 extends \ArrayObject
         return $this;
     }
     /**
-     *
-     *
      * @return ActivityLogsLevelPostResponse400Errors|null
      */
     public function getErrors(): ?ActivityLogsLevelPostResponse400Errors
@@ -56,8 +46,6 @@ class ActivityLogsLevelPostResponse400 extends \ArrayObject
         return $this->errors;
     }
     /**
-     *
-     *
      * @param ActivityLogsLevelPostResponse400Errors|null $errors
      *
      * @return self

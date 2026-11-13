@@ -13,20 +13,14 @@ class WriteToOutputFileInput extends \ArrayObject
         return array_key_exists($property, $this->initialized);
     }
     /**
-     *
-     *
      * @var WriteToOutputFileInputMeta|null
      */
     protected $meta;
     /**
-     *
-     *
      * @var list<array<string, mixed>>|null
      */
     protected $data;
     /**
-     *
-     *
      * @return WriteToOutputFileInputMeta|null
      */
     public function getMeta(): ?WriteToOutputFileInputMeta
@@ -34,8 +28,6 @@ class WriteToOutputFileInput extends \ArrayObject
         return $this->meta;
     }
     /**
-     *
-     *
      * @param WriteToOutputFileInputMeta|null $meta
      *
      * @return self
@@ -47,8 +39,6 @@ class WriteToOutputFileInput extends \ArrayObject
         return $this;
     }
     /**
-     *
-     *
      * @return list<array<string, mixed>>|null
      */
     public function getData(): ?array
@@ -56,8 +46,6 @@ class WriteToOutputFileInput extends \ArrayObject
         return $this->data;
     }
     /**
-     *
-     *
      * @param list<array<string, mixed>>|null $data
      *
      * @return self

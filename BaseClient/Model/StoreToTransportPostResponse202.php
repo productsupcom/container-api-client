@@ -13,20 +13,14 @@ class StoreToTransportPostResponse202 extends \ArrayObject
         return array_key_exists($property, $this->initialized);
     }
     /**
-     *
-     *
      * @var string|null
      */
     protected $message;
     /**
-     *
-     *
      * @var StoreToTransportPostResponse202Data|null
      */
     protected $data;
     /**
-     *
-     *
      * @return string|null
      */
     public function getMessage(): ?string
@@ -34,8 +28,6 @@ class StoreToTransportPostResponse202 extends \ArrayObject
         return $this->message;
     }
     /**
-     *
-     *
      * @param string|null $message
      *
      * @return self
@@ -47,8 +39,6 @@ class StoreToTransportPostResponse202 extends \ArrayObject
         return $this;
     }
     /**
-     *
-     *
      * @return StoreToTransportPostResponse202Data|null
      */
     public function getData(): ?StoreToTransportPostResponse202Data
@@ -56,8 +46,6 @@ class StoreToTransportPostResponse202 extends \ArrayObject
         return $this->data;
     }
     /**
-     *
-     *
      * @param StoreToTransportPostResponse202Data|null $data
      *
      * @return self

@@ -13,20 +13,14 @@ class SaveAsyncFeedbackConfigInput extends \ArrayObject
         return array_key_exists($property, $this->initialized);
     }
     /**
-     *
-     *
      * @var array<string, mixed>|null
      */
     protected $connectorConfig;
     /**
-     *
-     *
      * @var array<string, mixed>|null
      */
     protected $serviceConfig;
     /**
-     *
-     *
      * @return array<string, mixed>|null
      */
     public function getConnectorConfig(): ?iterable
@@ -34,8 +28,6 @@ class SaveAsyncFeedbackConfigInput extends \ArrayObject
         return $this->connectorConfig;
     }
     /**
-     *
-     *
      * @param array<string, mixed>|null $connectorConfig
      *
      * @return self
@@ -47,8 +39,6 @@ class SaveAsyncFeedbackConfigInput extends \ArrayObject
         return $this;
     }
     /**
-     *
-     *
      * @return array<string, mixed>|null
      */
     public function getServiceConfig(): ?iterable
@@ -56,8 +46,6 @@ class SaveAsyncFeedbackConfigInput extends \ArrayObject
         return $this->serviceConfig;
     }
     /**
-     *
-     *
      * @param array<string, mixed>|null $serviceConfig
      *
      * @return self

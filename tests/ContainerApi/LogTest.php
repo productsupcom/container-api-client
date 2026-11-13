@@ -99,6 +99,18 @@ class LogTest extends TestCase
         }
     }
 
+    public function testLogWithTooManyRequestsThrowsLogFailed(): void
+    {
+        self::expectException(LogFailed::class);
+        self::expectExceptionCode(429);
+
+        $this->handler->append(
+            new Response(429, $this->json(), '{"message":"Logs rate limit exceeded."}'),
+        );
+
+        $this->api->log('info', 'message in the log');
+    }
+
     public static function dataSendLogWithLevel(): array
     {
         return [

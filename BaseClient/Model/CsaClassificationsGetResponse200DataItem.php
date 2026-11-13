@@ -13,20 +13,14 @@ class CsaClassificationsGetResponse200DataItem extends \ArrayObject
         return array_key_exists($property, $this->initialized);
     }
     /**
-     *
-     *
      * @var int|null
      */
     protected $classificationId;
     /**
-     *
-     *
      * @var string|null
      */
     protected $classificationPath;
     /**
-     *
-     *
      * @return int|null
      */
     public function getClassificationId(): ?int
@@ -34,8 +28,6 @@ class CsaClassificationsGetResponse200DataItem extends \ArrayObject
         return $this->classificationId;
     }
     /**
-     *
-     *
      * @param int|null $classificationId
      *
      * @return self
@@ -47,8 +39,6 @@ class CsaClassificationsGetResponse200DataItem extends \ArrayObject
         return $this;
     }
     /**
-     *
-     *
      * @return string|null
      */
     public function getClassificationPath(): ?string
@@ -56,8 +46,6 @@ class CsaClassificationsGetResponse200DataItem extends \ArrayObject
         return $this->classificationPath;
     }
     /**
-     *
-     *
      * @param string|null $classificationPath
      *
      * @return self

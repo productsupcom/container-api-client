@@ -13,32 +13,22 @@ class ProcessesUuidGetResponse200Data extends \ArrayObject
         return array_key_exists($property, $this->initialized);
     }
     /**
-     *
-     *
      * @var string|null
      */
     protected $id;
     /**
-     *
-     *
      * @var string|null
      */
     protected $status;
     /**
-     *
-     *
      * @var int|null
      */
     protected $exitCode;
     /**
-     *
-     *
      * @var int|null
      */
     protected $secondsRemaining;
     /**
-     *
-     *
      * @return string|null
      */
     public function getId(): ?string
@@ -46,8 +36,6 @@ class ProcessesUuidGetResponse200Data extends \ArrayObject
         return $this->id;
     }
     /**
-     *
-     *
      * @param string|null $id
      *
      * @return self
@@ -59,8 +47,6 @@ class ProcessesUuidGetResponse200Data extends \ArrayObject
         return $this;
     }
     /**
-     *
-     *
      * @return string|null
      */
     public function getStatus(): ?string
@@ -68,8 +54,6 @@ class ProcessesUuidGetResponse200Data extends \ArrayObject
         return $this->status;
     }
     /**
-     *
-     *
      * @param string|null $status
      *
      * @return self
@@ -81,8 +65,6 @@ class ProcessesUuidGetResponse200Data extends \ArrayObject
         return $this;
     }
     /**
-     *
-     *
      * @return int|null
      */
     public function getExitCode(): ?int
@@ -90,8 +72,6 @@ class ProcessesUuidGetResponse200Data extends \ArrayObject
         return $this->exitCode;
     }
     /**
-     *
-     *
      * @param int|null $exitCode
      *
      * @return self
@@ -103,8 +83,6 @@ class ProcessesUuidGetResponse200Data extends \ArrayObject
         return $this;
     }
     /**
-     *
-     *
      * @return int|null
      */
     public function getSecondsRemaining(): ?int
@@ -112,8 +90,6 @@ class ProcessesUuidGetResponse200Data extends \ArrayObject
         return $this->secondsRemaining;
     }
     /**
-     *
-     *
      * @param int|null $secondsRemaining
      *
      * @return self

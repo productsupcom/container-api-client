@@ -13,20 +13,14 @@ class ProcessesPendingGetResponse200 extends \ArrayObject
         return array_key_exists($property, $this->initialized);
     }
     /**
-     *
-     *
      * @var string|null
      */
     protected $message;
     /**
-     *
-     *
      * @var list<ProcessesPendingGetResponse200DataItem>|null
      */
     protected $data;
     /**
-     *
-     *
      * @return string|null
      */
     public function getMessage(): ?string
@@ -34,8 +28,6 @@ class ProcessesPendingGetResponse200 extends \ArrayObject
         return $this->message;
     }
     /**
-     *
-     *
      * @param string|null $message
      *
      * @return self
@@ -47,8 +39,6 @@ class ProcessesPendingGetResponse200 extends \ArrayObject
         return $this;
     }
     /**
-     *
-     *
      * @return list<ProcessesPendingGetResponse200DataItem>|null
      */
     public function getData(): ?array
@@ -56,8 +46,6 @@ class ProcessesPendingGetResponse200 extends \ArrayObject
         return $this->data;
     }
     /**
-     *
-     *
      * @param list<ProcessesPendingGetResponse200DataItem>|null $data
      *
      * @return self

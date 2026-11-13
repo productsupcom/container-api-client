@@ -13,20 +13,14 @@ class ItemsTypeHeadersGetResponse200 extends \ArrayObject
         return array_key_exists($property, $this->initialized);
     }
     /**
-     *
-     *
      * @var string|null
      */
     protected $message;
     /**
-     *
-     *
      * @var list<string>|null
      */
     protected $data;
     /**
-     *
-     *
      * @return string|null
      */
     public function getMessage(): ?string
@@ -34,8 +28,6 @@ class ItemsTypeHeadersGetResponse200 extends \ArrayObject
         return $this->message;
     }
     /**
-     *
-     *
      * @param string|null $message
      *
      * @return self
@@ -47,8 +39,6 @@ class ItemsTypeHeadersGetResponse200 extends \ArrayObject
         return $this;
     }
     /**
-     *
-     *
      * @return list<string>|null
      */
     public function getData(): ?array
@@ -56,8 +46,6 @@ class ItemsTypeHeadersGetResponse200 extends \ArrayObject
         return $this->data;
     }
     /**
-     *
-     *
      * @param list<string>|null $data
      *
      * @return self
