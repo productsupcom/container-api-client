@@ -459,14 +459,20 @@ class MockContainerApi implements ContainerApiInterface
         return '';
     }
 
-    public function uploadToTransport(string $pathToLocalFile, string $remoteFilePath): UploadToTransportPostResponse202
-    {
+    public function uploadToTransport(
+        string  $pathToLocalFile,
+        string  $remoteFilePath,
+        ?string $contentType = null,
+        ?int    $expiryDays = null,
+        bool    $skipIfUnchanged = false,
+    ): UploadToTransportPostResponse202 {
         return (new UploadToTransportPostResponse202())
             ->setMessage('successful operation.')
             ->setData(
                 (new UploadToTransportPostResponse202Data())
                     ->setKey($remoteFilePath)
                     ->setPath($remoteFilePath)
+                    ->setUnchanged(false)
             );
     }
 

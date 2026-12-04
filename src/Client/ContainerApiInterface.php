@@ -192,7 +192,13 @@ interface ContainerApiInterface
     /**
      * @throws UploadToTransportFailed
      */
-    public function uploadToTransport(string $pathToLocalFile, string $remoteFilePath): UploadToTransportPostResponse202;
+    public function uploadToTransport(
+        string  $pathToLocalFile,
+        string  $remoteFilePath,
+        ?string $contentType = null,
+        ?int    $expiryDays = null,
+        bool    $skipIfUnchanged = false,
+    ): UploadToTransportPostResponse202;
 
     /**
      * @return array<int, mixed>

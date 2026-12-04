@@ -38,6 +38,9 @@ class UploadToTransportInputNormalizer implements DenormalizerInterface, Normali
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
+        if (\array_key_exists('skip_if_unchanged', $data) && \is_int($data['skip_if_unchanged'])) {
+            $data['skip_if_unchanged'] = (bool) $data['skip_if_unchanged'];
+        }
         if (\array_key_exists('source_file', $data) && $data['source_file'] !== null) {
             $object->setSourceFile($data['source_file']);
             unset($data['source_file']);
@@ -49,6 +52,24 @@ class UploadToTransportInputNormalizer implements DenormalizerInterface, Normali
             unset($data['remote_file']);
         } elseif (\array_key_exists('remote_file', $data) && $data['remote_file'] === null) {
             $object->setRemoteFile(null);
+        }
+        if (\array_key_exists('content_type', $data) && $data['content_type'] !== null) {
+            $object->setContentType($data['content_type']);
+            unset($data['content_type']);
+        } elseif (\array_key_exists('content_type', $data) && $data['content_type'] === null) {
+            $object->setContentType(null);
+        }
+        if (\array_key_exists('expiry_days', $data) && $data['expiry_days'] !== null) {
+            $object->setExpiryDays($data['expiry_days']);
+            unset($data['expiry_days']);
+        } elseif (\array_key_exists('expiry_days', $data) && $data['expiry_days'] === null) {
+            $object->setExpiryDays(null);
+        }
+        if (\array_key_exists('skip_if_unchanged', $data) && $data['skip_if_unchanged'] !== null) {
+            $object->setSkipIfUnchanged($data['skip_if_unchanged']);
+            unset($data['skip_if_unchanged']);
+        } elseif (\array_key_exists('skip_if_unchanged', $data) && $data['skip_if_unchanged'] === null) {
+            $object->setSkipIfUnchanged(null);
         }
         foreach ($data as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
@@ -65,6 +86,15 @@ class UploadToTransportInputNormalizer implements DenormalizerInterface, Normali
         }
         if ($data->isInitialized('remoteFile') && null !== $data->getRemoteFile()) {
             $dataArray['remote_file'] = $data->getRemoteFile();
+        }
+        if ($data->isInitialized('contentType') && null !== $data->getContentType()) {
+            $dataArray['content_type'] = $data->getContentType();
+        }
+        if ($data->isInitialized('expiryDays') && null !== $data->getExpiryDays()) {
+            $dataArray['expiry_days'] = $data->getExpiryDays();
+        }
+        if ($data->isInitialized('skipIfUnchanged') && null !== $data->getSkipIfUnchanged()) {
+            $dataArray['skip_if_unchanged'] = $data->getSkipIfUnchanged();
         }
         foreach ($data as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {

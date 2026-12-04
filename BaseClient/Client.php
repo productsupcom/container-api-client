@@ -74,6 +74,7 @@ class Client extends \Productsup\CDE\ContainerApi\BaseClient\Runtime\Client\Clie
      * @param array $accept Accept content header application/octet-stream|application/json
      * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
      * @throws \Productsup\CDE\ContainerApi\BaseClient\Exception\StreamFromBucketBadRequestException
+     * @throws \Productsup\CDE\ContainerApi\BaseClient\Exception\StreamFromBucketNotFoundException
      * @throws \Productsup\CDE\ContainerApi\BaseClient\Exception\UnexpectedStatusCodeException
      *
      * @return ($fetch is 'object' ?  : \Psr\Http\Message\ResponseInterface)
@@ -178,7 +179,7 @@ class Client extends \Productsup\CDE\ContainerApi\BaseClient\Runtime\Client\Clie
      * @throws \Productsup\CDE\ContainerApi\BaseClient\Exception\ListOnTransportBadRequestException
      * @throws \Productsup\CDE\ContainerApi\BaseClient\Exception\UnexpectedStatusCodeException
      *
-     * @return ($fetch is 'object' ?  : \Psr\Http\Message\ResponseInterface)
+     * @return ($fetch is 'object' ? \Productsup\CDE\ContainerApi\BaseClient\Model\ListOnTransportGetResponse200 : \Psr\Http\Message\ResponseInterface)
      */
     public function listOnTransport(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
     {

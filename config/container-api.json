@@ -498,6 +498,25 @@
                 }
               }
             }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Requested key was not found in the bucket."
+                    }
+                  },
+                  "type": "object",
+                  "example": {
+                    "message": "Requested key was not found in the bucket."
+                  }
+                }
+              }
+            }
           }
         },
         "deprecated": false
@@ -1061,6 +1080,57 @@
           }
         ],
         "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "File list."
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "properties": {
+                          "key": {
+                            "type": "string",
+                            "example": "e99bb33727d33837fd1e/channel/222/file2.csv"
+                          },
+                          "path": {
+                            "type": "string",
+                            "example": "https://transport.productsup.io/e99bb33727d33837fd1e/channel/222/file2.csv"
+                          }
+                        },
+                        "type": "object",
+                        "example": {
+                          "key": "e99bb33727d33837fd1e/channel/222/file2.csv",
+                          "path": "https://transport.productsup.io/e99bb33727d33837fd1e/channel/222/file2.csv"
+                        }
+                      },
+                      "example": [
+                        {
+                          "key": "e99bb33727d33837fd1e/channel/222/file2.csv",
+                          "path": "https://transport.productsup.io/e99bb33727d33837fd1e/channel/222/file2.csv"
+                        }
+                      ]
+                    }
+                  },
+                  "type": "object",
+                  "example": {
+                    "message": "File list.",
+                    "data": [
+                      {
+                        "key": "e99bb33727d33837fd1e/channel/222/file2.csv",
+                        "path": "https://transport.productsup.io/e99bb33727d33837fd1e/channel/222/file2.csv"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
           "400": {
             "description": "Bad Request",
             "content": {
@@ -2909,17 +2979,23 @@
                       "properties": {
                         "key": {
                           "type": "string",
-                          "example": "e99bb33727d33837fd1e/file?page=1"
+                          "example": "e99bb33727d33837fd1e/remote-folder/remote_file.csv"
                         },
                         "path": {
                           "type": "string",
-                          "example": "https://transport.productsup.io/e99bb33727d33837fd1e/file?page=1"
+                          "example": "https://transport.productsup.io/e99bb33727d33837fd1e/remote-folder/remote_file.csv"
+                        },
+                        "unchanged": {
+                          "type": "boolean",
+                          "example": false,
+                          "nullable": true
                         }
                       },
                       "type": "object",
                       "example": {
-                        "key": "e99bb33727d33837fd1e/file?page=1",
-                        "path": "https://transport.productsup.io/e99bb33727d33837fd1e/file?page=1"
+                        "key": "e99bb33727d33837fd1e/remote-folder/remote_file.csv",
+                        "path": "https://transport.productsup.io/e99bb33727d33837fd1e/remote-folder/remote_file.csv",
+                        "unchanged": false
                       }
                     }
                   },
@@ -2927,8 +3003,9 @@
                   "example": {
                     "message": "File has been uploaded.",
                     "data": {
-                      "key": "e99bb33727d33837fd1e/file?page=1",
-                      "path": "https://transport.productsup.io/e99bb33727d33837fd1e/file?page=1"
+                      "key": "e99bb33727d33837fd1e/remote-folder/remote_file.csv",
+                      "path": "https://transport.productsup.io/e99bb33727d33837fd1e/remote-folder/remote_file.csv",
+                      "unchanged": false
                     }
                   }
                 }
@@ -3775,13 +3852,28 @@
           },
           "remote_file": {
             "type": "string",
-            "example": "file?page=1"
+            "example": "/remote-folder/remote_file.csv"
+          },
+          "content_type": {
+            "type": "string",
+            "example": "text/csv"
+          },
+          "expiry_days": {
+            "type": "integer",
+            "example": 30
+          },
+          "skip_if_unchanged": {
+            "type": "boolean",
+            "example": true
           }
         },
         "type": "object",
         "example": {
           "source_file": "/example-subdirectory/example_file.txt",
-          "remote_file": "file?page=1"
+          "remote_file": "/remote-folder/remote_file.csv",
+          "content_type": "text/csv",
+          "expiry_days": 30,
+          "skip_if_unchanged": true
         }
       }
     }

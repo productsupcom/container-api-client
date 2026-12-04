@@ -503,11 +503,24 @@ class ContainerApi implements ContainerApiInterface, ContainerApiStream
     /**
      * @throws UploadToTransportFailed
      */
-    public function uploadToTransport(string $pathToLocalFile, string $remoteFilePath): UploadToTransportPostResponse202
-    {
+    public function uploadToTransport(
+        string  $pathToLocalFile,
+        string  $remoteFilePath,
+        ?string $contentType = null,
+        ?int    $expiryDays = null,
+        bool    $skipIfUnchanged = false,
+    ): UploadToTransportPostResponse202 {
+        // The generated normalizer leaves a null value out of the request body.
         $body = (new UploadToTransportInput())
             ->setSourceFile($pathToLocalFile)
-            ->setRemoteFile($remoteFilePath);
+            ->setRemoteFile($remoteFilePath)
+            ->setContentType($contentType)
+            ->setExpiryDays($expiryDays);
+
+        // Sent only when asked for, so a call without the optional arguments keeps the request body it had.
+        if ($skipIfUnchanged) {
+            $body->setSkipIfUnchanged(true);
+        }
 
         try {
             $response = $this->client->uploadToTransport($body);

@@ -95,6 +95,8 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
 
         \Productsup\CDE\ContainerApi\BaseClient\Model\BucketsStreamKeyGetResponse400::class => \Productsup\CDE\ContainerApi\BaseClient\Normalizer\BucketsStreamKeyGetResponse400Normalizer::class,
 
+        \Productsup\CDE\ContainerApi\BaseClient\Model\BucketsStreamKeyGetResponse404::class => \Productsup\CDE\ContainerApi\BaseClient\Normalizer\BucketsStreamKeyGetResponse404Normalizer::class,
+
         \Productsup\CDE\ContainerApi\BaseClient\Model\BucketsStreamKeyPutResponse202::class => \Productsup\CDE\ContainerApi\BaseClient\Normalizer\BucketsStreamKeyPutResponse202Normalizer::class,
 
         \Productsup\CDE\ContainerApi\BaseClient\Model\BucketsStreamKeyPutResponse400::class => \Productsup\CDE\ContainerApi\BaseClient\Normalizer\BucketsStreamKeyPutResponse400Normalizer::class,
@@ -128,6 +130,10 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         \Productsup\CDE\ContainerApi\BaseClient\Model\OutputTypeStreamPostResponse409::class => \Productsup\CDE\ContainerApi\BaseClient\Normalizer\OutputTypeStreamPostResponse409Normalizer::class,
 
         \Productsup\CDE\ContainerApi\BaseClient\Model\OutputTypeStreamPostResponse415::class => \Productsup\CDE\ContainerApi\BaseClient\Normalizer\OutputTypeStreamPostResponse415Normalizer::class,
+
+        \Productsup\CDE\ContainerApi\BaseClient\Model\ListOnTransportGetResponse200::class => \Productsup\CDE\ContainerApi\BaseClient\Normalizer\ListOnTransportGetResponse200Normalizer::class,
+
+        \Productsup\CDE\ContainerApi\BaseClient\Model\ListOnTransportGetResponse200DataItem::class => \Productsup\CDE\ContainerApi\BaseClient\Normalizer\ListOnTransportGetResponse200DataItemNormalizer::class,
 
         \Productsup\CDE\ContainerApi\BaseClient\Model\ListOnTransportGetResponse400::class => \Productsup\CDE\ContainerApi\BaseClient\Normalizer\ListOnTransportGetResponse400Normalizer::class,
 
@@ -344,6 +350,7 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \Productsup\CDE\ContainerApi\BaseClient\Model\BucketsExchangeDownloadRemoteFileGetResponse400::class => false,
             \Productsup\CDE\ContainerApi\BaseClient\Model\BucketsExchangeDownloadRemoteFileGetResponse400Errors::class => false,
             \Productsup\CDE\ContainerApi\BaseClient\Model\BucketsStreamKeyGetResponse400::class => false,
+            \Productsup\CDE\ContainerApi\BaseClient\Model\BucketsStreamKeyGetResponse404::class => false,
             \Productsup\CDE\ContainerApi\BaseClient\Model\BucketsStreamKeyPutResponse202::class => false,
             \Productsup\CDE\ContainerApi\BaseClient\Model\BucketsStreamKeyPutResponse400::class => false,
             \Productsup\CDE\ContainerApi\BaseClient\Model\BucketsExchangeUploadRemoteFilePutResponse202::class => false,
@@ -361,6 +368,8 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \Productsup\CDE\ContainerApi\BaseClient\Model\OutputTypeStreamPostResponse400::class => false,
             \Productsup\CDE\ContainerApi\BaseClient\Model\OutputTypeStreamPostResponse409::class => false,
             \Productsup\CDE\ContainerApi\BaseClient\Model\OutputTypeStreamPostResponse415::class => false,
+            \Productsup\CDE\ContainerApi\BaseClient\Model\ListOnTransportGetResponse200::class => false,
+            \Productsup\CDE\ContainerApi\BaseClient\Model\ListOnTransportGetResponse200DataItem::class => false,
             \Productsup\CDE\ContainerApi\BaseClient\Model\ListOnTransportGetResponse400::class => false,
             \Productsup\CDE\ContainerApi\BaseClient\Model\ListOnTransportGetResponse400Errors::class => false,
             \Productsup\CDE\ContainerApi\BaseClient\Model\LogsLevelPostResponse201::class => false,

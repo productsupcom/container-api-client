@@ -38,6 +38,9 @@ class UploadToTransportPostResponse202DataNormalizer implements DenormalizerInte
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
+        if (\array_key_exists('unchanged', $data) && \is_int($data['unchanged'])) {
+            $data['unchanged'] = (bool) $data['unchanged'];
+        }
         if (\array_key_exists('key', $data) && $data['key'] !== null) {
             $object->setKey($data['key']);
             unset($data['key']);
@@ -49,6 +52,12 @@ class UploadToTransportPostResponse202DataNormalizer implements DenormalizerInte
             unset($data['path']);
         } elseif (\array_key_exists('path', $data) && $data['path'] === null) {
             $object->setPath(null);
+        }
+        if (\array_key_exists('unchanged', $data) && $data['unchanged'] !== null) {
+            $object->setUnchanged($data['unchanged']);
+            unset($data['unchanged']);
+        } elseif (\array_key_exists('unchanged', $data) && $data['unchanged'] === null) {
+            $object->setUnchanged(null);
         }
         foreach ($data as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
@@ -65,6 +74,9 @@ class UploadToTransportPostResponse202DataNormalizer implements DenormalizerInte
         }
         if ($data->isInitialized('path') && null !== $data->getPath()) {
             $dataArray['path'] = $data->getPath();
+        }
+        if ($data->isInitialized('unchanged')) {
+            $dataArray['unchanged'] = $data->getUnchanged();
         }
         foreach ($data as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {

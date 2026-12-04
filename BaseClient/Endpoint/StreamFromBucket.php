@@ -39,6 +39,7 @@ class StreamFromBucket extends \Productsup\CDE\ContainerApi\BaseClient\Runtime\C
      * {@inheritdoc}
      *
      * @throws \Productsup\CDE\ContainerApi\BaseClient\Exception\StreamFromBucketBadRequestException
+     * @throws \Productsup\CDE\ContainerApi\BaseClient\Exception\StreamFromBucketNotFoundException
      * @throws \Productsup\CDE\ContainerApi\BaseClient\Exception\UnexpectedStatusCodeException
      *
      * @return
@@ -51,6 +52,9 @@ class StreamFromBucket extends \Productsup\CDE\ContainerApi\BaseClient\Runtime\C
         }
         if (is_null($contentType) === false && (400 === $status && mb_strpos(strtolower($contentType), 'application/json') !== false)) {
             throw new \Productsup\CDE\ContainerApi\BaseClient\Exception\StreamFromBucketBadRequestException($serializer->deserialize($body, 'Productsup\CDE\ContainerApi\BaseClient\Model\BucketsStreamKeyGetResponse400', 'json'), $response);
+        }
+        if (is_null($contentType) === false && (404 === $status && mb_strpos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \Productsup\CDE\ContainerApi\BaseClient\Exception\StreamFromBucketNotFoundException($serializer->deserialize($body, 'Productsup\CDE\ContainerApi\BaseClient\Model\BucketsStreamKeyGetResponse404', 'json'), $response);
         }
         throw new \Productsup\CDE\ContainerApi\BaseClient\Exception\UnexpectedStatusCodeException($status, $body);
     }

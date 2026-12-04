@@ -21,6 +21,10 @@ class UploadToTransportPostResponse202Data extends \ArrayObject
      */
     protected $path;
     /**
+     * @var bool|null
+     */
+    protected $unchanged;
+    /**
      * @return string|null
      */
     public function getKey(): ?string
@@ -54,6 +58,24 @@ class UploadToTransportPostResponse202Data extends \ArrayObject
     {
         $this->initialized['path'] = true;
         $this->path = $path;
+        return $this;
+    }
+    /**
+     * @return bool|null
+     */
+    public function getUnchanged(): ?bool
+    {
+        return $this->unchanged;
+    }
+    /**
+     * @param bool|null $unchanged
+     *
+     * @return self
+     */
+    public function setUnchanged(?bool $unchanged): self
+    {
+        $this->initialized['unchanged'] = true;
+        $this->unchanged = $unchanged;
         return $this;
     }
 }

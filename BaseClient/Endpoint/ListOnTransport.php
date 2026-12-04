@@ -45,12 +45,15 @@ class ListOnTransport extends \Productsup\CDE\ContainerApi\BaseClient\Runtime\Cl
      * @throws \Productsup\CDE\ContainerApi\BaseClient\Exception\ListOnTransportBadRequestException
      * @throws \Productsup\CDE\ContainerApi\BaseClient\Exception\UnexpectedStatusCodeException
      *
-     * @return
+     * @return \Productsup\CDE\ContainerApi\BaseClient\Model\ListOnTransportGetResponse200
      */
     protected function transformResponseBody(\Psr\Http\Message\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
     {
         $status = $response->getStatusCode();
         $body = (string) $response->getBody();
+        if (is_null($contentType) === false && (200 === $status && mb_strpos(strtolower($contentType), 'application/json') !== false)) {
+            return $serializer->deserialize($body, 'Productsup\CDE\ContainerApi\BaseClient\Model\ListOnTransportGetResponse200', 'json');
+        }
         if (is_null($contentType) === false && (400 === $status && mb_strpos(strtolower($contentType), 'application/json') !== false)) {
             throw new \Productsup\CDE\ContainerApi\BaseClient\Exception\ListOnTransportBadRequestException($serializer->deserialize($body, 'Productsup\CDE\ContainerApi\BaseClient\Model\ListOnTransportGetResponse400', 'json'), $response);
         }
